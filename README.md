@@ -1,115 +1,45 @@
-![AI Learning Hub banner](banner.png)
+# AI Learning Hub — GitHub Pages edition
 
-# 🎓 AI Learning Hub
+A free, responsive, multi-sector AI academy combining the expanded professional AI curriculum with the original AI Learning Hub's practical learning features.
 
-**Learn artificial intelligence from your first step to advanced, free for everyone.**
+## Publish with GitHub Pages
 
-A single-page web app that brings together courses, LLM comparisons, ready-made prompts, MCP, programming paths, videos and live update sources in one place. No sign-up, no tracking, no build step. Just open `index.html`.
+1. Create a GitHub repository (for example, `ai-learning-hub`).
+2. Upload **all files and folders** from this package, preserving the folder structure.
+3. Ensure `index.html` is in the repository root.
+4. Open **Settings → Pages**.
+5. Under Build and deployment, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
+6. Wait for GitHub Pages to publish the site.
 
-**Created by [Venkateswara Rao Banday](https://venkatbanday.github.io/venkateswararao-banday-portfolio/)**
+## What's included
 
----
+- Beginner-to-advanced professional learning paths, AI foundations, generative AI, LLMs, RAG, embeddings, fine-tuning, multimodal AI, evaluation and LLMOps/MLOps.
+- Agentic AI, MCP, A2A concepts, tool use, orchestration and human-in-the-loop controls.
+- Dedicated engineering masterclass: RAG engineering roadmap, prompt engineering for RAG, Docker, API gateways, microservices, CI/CD and bots/agents.
+- Eight practical code labs: LLM API, chatbot memory, RAG with Chroma, FastAPI, MCP server, Docker, GitHub Actions and Streamlit.
+- Dedicated n8n automation learning, use-case patterns and two importable workflow JSON templates under `assets/n8n-workflows/`.
+- AI model and tools directory, reusable prompt library, MCP deep dive, video library, glossary and seven-day challenge.
+- Multi-sector playbooks, published company case studies, AI project management lifecycle simulation, career pathways and responsible AI.
+- Knowledge quiz, activity tracking, local progress saving, JSON export/import and a downloadable completion certificate.
+- Responsive layout, search, no sign-up requirement and no API key required to browse the learning hub.
 
-## ✨ Features
+## Important implementation notes
 
-| Tab | What you get |
-|---|---|
-| **Learning path** | 5 levels (Beginner → AI Generalist → Prompting and workflows → Programming → Advanced LLMs, agents and MCP) with free courses, guides, papers and practice tasks. Tick items off and watch your progress bar grow (saved in your own browser only). |
-| **LLMs** | Comparison of Claude, GPT/ChatGPT, Gemini, Llama, Mistral, DeepSeek, Qwen and Grok: maker, what each is known for, official link. |
-| **Prompts** | 7 copy-ready prompt templates: learn any topic, role-task-format, improve writing, interview practice, plan a project, debug code, and "check the AI". One-click copy. |
-| **MCP** | Plain-English explainer of the Model Context Protocol, its three parts, why it matters, and how to try it, with official links. |
-| **Programming** | Python, APIs and JSON, calling an LLM, RAG, agents, Git and GitHub, and vibe-coding with AI. |
-| **Videos** | Karpathy's Intro to LLMs, 3Blue1Brown neural networks, Anthropic, Google Developers, Hugging Face, plus live YouTube searches for MCP and AI agents. |
-| **Updates** | Official news blogs, research papers and newsletters (Anthropic, OpenAI, Google DeepMind, Hugging Face, arXiv, Import AI, The Batch) so the app never goes stale. |
-| **Quiz** | 8-question AI quiz with instant feedback, explanations, score and saved best result. |
-| **Glossary** | 16 plain-English AI terms (LLM, token, RAG, agent, MCP and more), searchable. |
-| **7-Day Challenge** | One small AI task a day for a week, with progress tracking. |
-| **AI Tools** | 12 tools by category (assistants, research, coding, design, meetings, automation, local AI). |
-| **AI for your job** | Ready-made prompts for operations, supply chain, project management, HR, marketing, teaching, job seeking, small business and students. |
-| **Use AI safely** | Four safety habits, and a message that everyone can be useful with AI. |
+- The code labs are educational starter examples. Replace `REPLACE_WITH_CURRENT_MODEL_ID` with a model identifier currently supported by your chosen provider. Model names, SDKs, APIs, pricing and provider terms change; check the linked official documentation before running code.
+- Never put API keys in source code, exported workflows, screenshots or GitHub commits. Use environment variables, n8n credentials or a managed secret store.
+- The n8n templates are starting points. Configure credentials securely, verify node versions and expressions in your n8n version, test with synthetic data, and require human review before external messages or business-system changes.
+- The AI project lab uses an explicitly fictional scenario and fictional budget. Company examples link to published customer stories; reported outcomes are attributed to those sources. Project-management learning notes are educational interpretations, not claims that each company uses AI across every project lifecycle stage.
+- The certificate is a self-issued learning-completion certificate, not an accredited qualification. It unlocks after all eight learning-path activities are marked complete.
+- Learning progress is stored in the browser on the current device. Export the JSON backup before changing devices or clearing browser data. There is no cloud account or central learner database.
+- The static site can be browsed without an AI provider key. Running API-based labs requires your own provider account, credentials and any applicable usage charges.
 
-**Also included**
-- 🎯 Animated hero banner with rotating tagline, quick-start buttons and a Share button
-- 🔥 Daily visit streak, path progress, best quiz score and an achievement badge (Newcomer → Explorer → Builder → AI Pro)
-- 🎓 Premium completion certificate (gold frame, seal, signature block, date and ID) as a PNG once the learning path is 100% done
-- 🌗 Theme toggle (light/dark) and a reset-progress button
-- 📝 Quiz now has 12 questions
-- 💡 Tip of the day that changes daily
-- 🔎 Search box that filters the current tab
-- 🌗 Automatic light and dark mode
-- 📱 Responsive layout, works on phones, tablets and desktops
-- 💾 Progress saved locally with `localStorage` (never leaves the device)
-- 🔗 Author credit and an open-to-work footer with Portfolio, LinkedIn and WhatsApp links
-- 🪶 One file, no dependencies, no frameworks, no external scripts
+## Files
 
----
+- `index.html` — complete application.
+- `assets/ai-learning-hub-banner.png` — hero banner.
+- `assets/n8n-workflows/ai-chatbot-webhook.json` — webhook-to-AI starter workflow.
+- `assets/n8n-workflows/daily-ai-news-digest.json` — scheduled RSS-to-AI digest draft workflow.
 
-## 🚀 Run it
+## Licence and attribution
 
-**Locally:** download this repo and double-click `index.html`.
-
-**Publish free on GitHub Pages**
-1. Create a new repository on GitHub, for example `ai-learning-hub`.
-2. Upload all files from this folder (`index.html`, `README.md`, `LICENSE`, `DESCRIPTION.txt`, `.nojekyll`).
-3. Go to **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/(root)**, then **Save**.
-5. After a minute your app is live at `https://<your-username>.github.io/ai-learning-hub/`.
-
----
-
-## 🛠️ Customise
-
-Everything lives in `index.html`. Near the top of the `<script>` section you will find simple lists you can edit:
-
-- `PATH` – learning levels and courses
-- `MODELS` – LLM table
-- `PROMPTS` – prompt templates
-- `MCP`, `PROG`, `VIDEOS`, `NEWS`, `SAFE` – the other tabs
-
-Add a line, save, refresh. Links to courses and models change over time, so please check them now and then.
-
----
-
-## 📁 Files
-
-```
-ai-learning-hub/
-├── index.html        # the whole app
-├── README.md         # this file
-├── DESCRIPTION.txt   # GitHub description, topics and share text
-├── LICENSE           # MIT
-└── .nojekyll         # tells GitHub Pages to serve files as they are
-```
-
----
-
-## 🔒 Privacy
-
-No accounts, cookies, analytics or servers. The only data stored is your checklist progress, in your browser's local storage.
-
----
-
-## 🤝 Contributing
-
-Suggestions are welcome: better free courses, fixed links, new prompts, translations. Open an issue or pull request.
-
----
-
-## 📄 Licence
-
-MIT. Free to use, copy and adapt. Please keep the author credit.
-
----
-
-## 👤 About the author
-
-**Venkateswara Rao Banday** · Open to work · London, UK
-
-Multi-sector Program and Operations Leader with the right to work in the UK and India, looking for roles in London. I build apps with AI and share them freely to share knowledge and useful information.
-
-This app is free to use. If it helped you, you can help me: a referral, an introduction or a lead on a role in London would mean a lot.
-
-- 🌐 [Portfolio](https://venkatbanday.github.io/venkateswararao-banday-portfolio/)
-- 💼 [LinkedIn](https://www.linkedin.com/in/venkateswararao-banday)
-- 💬 [WhatsApp +91 9962507575](https://wa.me/919962507575?text=Hi%20Venkateswara%2C%20I%20found%20your%20AI%20Learning%20Hub%20and%20would%20like%20to%20connect.)
-- 💬 [WhatsApp +44 7391522993](https://wa.me/447391522993?text=Hi%20Venkateswara%2C%20I%20found%20your%20AI%20Learning%20Hub%20and%20would%20like%20to%20connect.)
+The learning content is educational. Third-party logos, products, model names and linked resources belong to their respective owners. Review the terms of each linked provider before use.

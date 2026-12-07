@@ -1,169 +1,308 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI Learning Hub: Beginner to Advanced</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071526">
+<meta name="description" content="A free, multi-sector AI academy: beginner to advanced learning, practical labs, project management simulations, real-world company case studies and career pathways.">
+<title>AI Learning Hub — Learn. Build. Lead.</title>
 <style>
-:root{--bg:#f7f8fb;--card:#fff;--tx:#161a23;--mu:#5b6475;--ac:#4f46e5;--ac2:#eef0ff;--bd:#e2e5ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1117;--card:#181b25;--tx:#eceef5;--mu:#9aa3b8;--ac:#8b85ff;--ac2:#23264a;--bd:#2a2f40}}
-:root[data-theme="dark"]{--bg:#0f1117;--card:#181b25;--tx:#eceef5;--mu:#9aa3b8;--ac:#8b85ff;--ac2:#23264a;--bd:#2a2f40}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.w{max-width:960px;margin:0 auto;padding:0 16px}
-header{padding:28px 0 12px}
-h1{font-size:clamp(1.6rem,5vw,2.3rem);margin:0 0 6px;line-height:1.2}
-.sub{color:var(--mu);margin:0}
-.by{font-size:.9rem;margin-top:8px}.by a{color:var(--ac)}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
-nav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;font:inherit;font-size:.92rem}
-nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
-.card h3{margin:0 0 6px;font-size:1.05rem}
-.card p{margin:4px 0;color:var(--mu);font-size:.95rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.grid .card{margin:0}
-a{color:var(--ac)}
-.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:6px;padding:1px 8px;font-size:.78rem;margin-right:6px}
-.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
-label.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
-label.ck input{margin-top:5px}
-input[type=search]{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin:4px 0 8px}
-pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;font:.88rem/1.5 ui-monospace,Menlo,monospace;margin:8px 0;overflow-x:auto}
-.cp{border:1px solid var(--ac);background:none;color:var(--ac);border-radius:8px;padding:4px 12px;cursor:pointer;font:inherit;font-size:.85rem}
-.note{font-size:.85rem;color:var(--mu)}
-footer{margin:36px 0 24px;padding:20px;border-radius:16px;background:var(--ac2);border:1px solid var(--bd)}
-footer h2{margin:0 0 6px;font-size:1.15rem}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.btns a{background:var(--ac);color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px;font-size:.92rem}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+:root{--bg:#071526;--panel:#10243a;--panel2:#132c45;--ink:#eef6ff;--muted:#a9bbcf;--line:#24415d;--green:#45e0ad;--cyan:#53c9f5;--gold:#ffd477;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#071526,#091a2b 55%,#071526);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#7bdcfb}a:hover{color:var(--green)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}.brand{font-weight:850;letter-spacing:.02em}.brand span{color:var(--green)}.toplinks{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem}
+.hero{min-height:420px;position:relative;overflow:hidden;border:1px solid #2b5570;border-radius:26px;background:#081a2d url('assets/ai-learning-hub-banner.png') center/cover no-repeat;box-shadow:var(--shadow);display:flex;align-items:center;margin:8px 0 24px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061426 0%,#061426ed 30%,#06142688 58%,#06142622 100%)}
+.herotxt{position:relative;z-index:1;padding:clamp(26px,5vw,58px);max-width:720px}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--green);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(2.4rem,6vw,4.8rem);line-height:1.02;letter-spacing:-.045em;margin:14px 0}.hero p{color:#d0e0f0;font-size:1.12rem;max-width:610px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{border:1px solid #41617b;border-radius:12px;padding:10px 16px;background:#17334d;color:var(--ink);font-weight:700}.btn.primary{background:linear-gradient(110deg,#45e0ad,#53c9f5);border:0;color:#052033}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 24px}.stat{background:#10243a;border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{display:block;font-size:1.45rem;color:var(--green)}.stat span{color:var(--muted);font-size:.85rem}
+.toolbar{position:sticky;top:0;z-index:10;background:#071526ed;backdrop-filter:blur(16px);padding:10px 0;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 8px;scrollbar-width:thin}.tab{white-space:nowrap;border:1px solid var(--line);background:#10243a;color:#dceaf7;padding:8px 13px;border-radius:999px;font-size:.9rem}.tab.active{background:var(--green);color:#062033;border-color:var(--green);font-weight:800}
+.searchrow{display:flex;gap:10px;align-items:center}.searchrow input{width:100%;background:#10243a;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+main{padding:12px 0 40px}.sectionhead{margin:22px 0 12px}.sectionhead h2{font-size:clamp(1.55rem,3vw,2.2rem);margin:0}.sectionhead p{margin:5px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px}.card{background:linear-gradient(150deg,#112940,#0d2034);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 25px #0002}.card h3{margin:0 0 8px;font-size:1.12rem}.card p{color:var(--muted);margin:6px 0}.card ul{padding-left:20px;color:#cfdeed}.card li{margin:5px 0}.tag{display:inline-block;border:1px solid #2e5a71;background:#15354b;color:#8debd0;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:800;margin:0 5px 6px 0}.small{font-size:.86rem;color:var(--muted)}.muted{color:var(--muted)}
+details.card{padding:0}details.card summary{cursor:pointer;list-style:none;padding:18px;font-weight:800}details.card summary::-webkit-details-marker{display:none}details.card .detailbody{padding:0 18px 18px}
+.prompt{white-space:pre-wrap;background:#071827;border:1px solid #25455f;border-radius:12px;padding:14px;color:#d9efff;font: .9rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:auto}.copy{margin-top:8px}
+.progress{height:9px;background:#243b50;border-radius:99px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));width:0}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;color:#d9e6f3}.check input{margin-top:6px;accent-color:var(--green)}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;vertical-align:top;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--green);font-size:.84rem;text-transform:uppercase;letter-spacing:.06em}
+.callout{border-left:3px solid var(--green);padding:12px 15px;background:#0c2938;border-radius:0 12px 12px 0;margin:12px 0;color:#d8e9f6}
+select,textarea,.field{width:100%;border:1px solid var(--line);background:#081b2d;color:var(--ink);border-radius:10px;padding:10px}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted)}footer strong{color:var(--ink)}
+.quizopt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid var(--line);background:#0b2034;color:var(--ink);border-radius:12px}.quizopt.correct{border-color:#45e0ad;background:#10372f}.quizopt.wrong{border-color:#ff8b8b;background:#3b202b}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.hero{min-height:460px;background-position:58% center}.hero:before{background:linear-gradient(90deg,#061426f5,#061426bb 75%,#06142677)}.top{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="w">
-<header>
-<h1>AI Learning Hub</h1>
-<p class="sub">Learn artificial intelligence from your first step to advanced: courses, LLMs, prompts, MCP, programming, videos and updates. Free for everyone.</p>
-<p class="by">Created by <a href="https://venkatbanday.github.io/venkateswararao-banday-portfolio/" target="_blank" rel="noopener">Venkateswara Rao Banday</a></p>
-</header>
-<nav id="nav"></nav>
-<main id="main"></main>
-
-<footer>
-<h2>Free to use. Built to share.</h2>
-<p><strong>Venkateswara Rao Banday</strong> · Open to work · London, UK</p>
-<p>Multi-sector Program and Operations Leader with the right to work in the UK and India, looking for roles in London. I build apps with AI and share them freely to share knowledge and useful information.</p>
-<p>This app is free to use. If it helped you, you can help me: a referral, an introduction or a lead on a role in London would mean a lot.</p>
-<div class="btns">
-<a href="https://venkatbanday.github.io/venkateswararao-banday-portfolio/" target="_blank" rel="noopener">Portfolio</a>
-<a href="https://www.linkedin.com/in/venkateswararao-banday" target="_blank" rel="noopener">Connect on LinkedIn</a>
-<a href="https://wa.me/919962507575?text=Hi%20Venkateswara%2C%20I%20found%20your%20AI%20Learning%20Hub%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">WhatsApp +91 9962507575</a>
-<a href="https://wa.me/447391522993?text=Hi%20Venkateswara%2C%20I%20found%20your%20AI%20Learning%20Hub%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">WhatsApp +44 7391522993</a>
+<div class="wrap">
+<header class="top"><div class="brand">AI <span>LEARNING HUB</span></div><div class="toplinks"><a href="#learning">Learning paths</a><a href="#sectors">Sectors</a><a href="#projects">Project lab</a><a href="#resources">Resources</a></div></header>
+<section class="hero"><div class="herotxt"><div class="eyebrow">FREE • MULTI-SECTOR • BEGINNER TO ADVANCED</div><h1>Learn AI.<br>Build capability.<br><span style="color:#55e4b4">Lead the future.</span></h1><p>A practical AI academy for every professional — from first principles to enterprise-grade AI, agents, automation, project delivery and career-ready portfolios.</p><div class="actions"><button class="btn primary" onclick="go('learning')">Start learning</button><button class="btn" onclick="go('projects')">Explore AI project lab</button><button class="btn" onclick="go('cases')">Real company examples</button></div></div></section>
+<div class="stats"><div class="stat"><b id="statProgress">0%</b><span>Learning progress</span></div><div class="stat"><b>8</b><span>Career pathways</span></div><div class="stat"><b>12+</b><span>Industry case studies</span></div><div class="stat"><b>100%</b><span>Self-paced learning</span></div></div>
+<div class="toolbar"><div class="searchrow"><input id="search" type="search" placeholder="Search topics, sectors, tools, projects…" aria-label="Search learning hub"><button class="btn" onclick="clearSearch()">Clear</button></div><nav class="tabs" id="tabs"></nav></div>
+<main id="app" aria-live="polite"></main>
+<footer><strong>AI Learning Hub</strong> · Created by Venkateswara Rao Banday · <a href="https://venkatbanday.github.io/venkateswararao-banday-portfolio/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/venkateswarao-banday" target="_blank" rel="noopener">LinkedIn</a><p class="small">Educational resource, not professional, legal, financial, medical or safety advice. Company examples link to published customer stories; they are not endorsements. AI outputs must be validated by accountable people. Last content review: 7 December 2026. Check linked documentation for current model versions, pricing and laws.</p></footer>
 </div>
-</footer>
-</div>
-
 <script>
-const L=(t,u,d,g)=>({t,u,d,g});
-const PATH=[
-{n:"Level 1 · Beginner: What is AI?",items:[
-L("Elements of AI (free, University of Helsinki)","https://www.elementsofai.com/","Plain-English intro to AI, no coding needed.","Course"),
-L("Google: Introduction to Generative AI","https://www.cloudskillsboost.google/","Short free learning path on generative AI basics.","Course"),
-L("Try a chatbot daily","https://claude.ai","Practise asking, refining and checking answers.","Practice")]},
-{n:"Level 2 · AI Generalist: use AI at work",items:[
-L("Anthropic Academy and docs","https://www.anthropic.com/learn","Guides on using Claude well, prompting and safe use.","Course"),
-L("DeepLearning.AI short courses","https://www.deeplearning.ai/short-courses/","Free, practical one-hour courses from industry teams.","Course"),
-L("AI for everyone (Andrew Ng)","https://www.coursera.org/learn/ai-for-everyone","Non-technical overview for managers and professionals.","Course")]},
-{n:"Level 3 · Prompting and workflows",items:[
-L("Prompt engineering guide (Anthropic)","https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview","Clear, detailed prompts, examples, step-by-step reasoning.","Guide"),
-L("Prompting Guide (DAIR.AI)","https://www.promptingguide.ai/","Techniques: few-shot, chain-of-thought, RAG, agents.","Guide"),
-L("Automate a repeat task","https://zapier.com/","Build one small workflow that saves you an hour a week.","Practice")]},
-{n:"Level 4 · Programming for AI",items:[
-L("Python for beginners","https://www.freecodecamp.org/learn/scientific-computing-with-python/","Free Python foundations.","Course"),
-L("Kaggle Learn","https://www.kaggle.com/learn","Python, pandas, ML and deep learning, hands-on.","Course"),
-L("Hugging Face courses","https://huggingface.co/learn","LLM, NLP, agents and diffusion courses.","Course"),
-L("fast.ai Practical Deep Learning","https://course.fast.ai/","Top-down, code-first deep learning.","Course")]},
-{n:"Level 5 · Advanced: build with LLMs, agents and MCP",items:[
-L("Claude API docs","https://docs.anthropic.com/","Messages API, tool use, batch, streaming.","Docs"),
-L("Model Context Protocol","https://modelcontextprotocol.io/","Open standard connecting AI to tools and data.","Docs"),
-L("Build your own app with AI","https://claude.ai","Describe an app in words, iterate, publish, share it freely.","Practice"),
-L("Attention Is All You Need (paper)","https://arxiv.org/abs/1706.03762","The transformer paper behind modern LLMs.","Paper")]}
+const tabs=[["overview","Overview"],["learning","Learning paths"],["foundations","AI foundations"],["genai","Generative AI"],["engineering","AI engineering"],["agents","Agents & automation"],["projects","AI project lab"],["sectors","Sector playbooks"],["cases","Company case studies"],["careers","Career pathways"],["governance","Responsible AI"],["practice","Practice & quiz"],["resources","Resources"],["masterclass","Engineering masterclass"],["labs","Code labs"],["automation","n8n automation"],["media","Videos & 7-day challenge"],["glossary","Glossary & certificate"],["backup","Save & restore"],["toolbox","AI models & tools"],["promptlib","Prompt library"],["mcpdeep","MCP deep dive"]];
+let active="overview",query="",done=JSON.parse(localStorage.getItem("ailh_done")||"{}");
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+const mark=(id)=>`<label class="check"><input type="checkbox" data-check="${id}" ${done[id]?"checked":""}><span>Mark complete</span></label>`;
+function go(id){active=id;render();document.querySelector(".toolbar").scrollIntoView({behavior:"smooth",block:"start"})}
+function clearSearch(){query="";$("#search").value="";render()}
+function card(title,body,tags=""){return `<article class="card" data-search="${esc((title+" "+body+" "+tags).toLowerCase())}">${tags?tags.split("|").map(x=>`<span class="tag">${x}</span>`).join(""):""}<h3>${title}</h3>${body}</article>`}
+function section(title,desc,body){return `<section><div class="sectionhead"><h2>${title}</h2><p>${desc}</p></div>${body}</section>`}
+function promptCard(title,p){return card(title,`<pre class="prompt">${esc(p)}</pre><button class="btn copy" data-copy="${encodeURIComponent(p)}">Copy prompt</button>`,"PROMPT")}
+const path=[
+["AI literacy","Beginner","Understand AI, ML, deep learning, generative AI, limitations and practical vocabulary.","No code","Explain AI to a non-technical colleague; identify three tasks at work where AI may assist; verify one AI-generated answer."],
+["AI at work","Beginner","Use assistants safely for writing, research, analysis, meeting preparation and learning.","No code","Create a reusable prompt library; compare two models on the same task; document time saved and quality checks."],
+["Prompt & workflow design","Beginner → Intermediate","Structure prompts, examples, constraints, structured outputs and multi-step workflows.","No code / low code","Design a prompt that produces a RAID log, decision log and executive status report from synthetic project notes."],
+["Data & analytics","Intermediate","Work with spreadsheets, SQL, Python, visualisation, forecasting and data quality.","Low code / Python","Clean a sample dataset; explain trends; compare a baseline forecast with a model-assisted forecast."],
+["ML & deep learning","Intermediate","Supervised/unsupervised learning, neural networks, transformers, evaluation and deployment.","Python recommended","Train a small classifier; evaluate precision, recall, F1 and bias across subgroups."],
+["Generative AI builder","Intermediate → Advanced","LLM APIs, embeddings, RAG, multimodal systems, fine-tuning and evaluation.","Python / APIs","Build a cited knowledge assistant using a small public-domain document set."],
+["Agentic systems engineer","Advanced","Tool use, planning, memory, orchestration, MCP, A2A, permissions and observability.","Python / TypeScript","Build an agent that drafts a project risk update but requires human approval before writing to a system."],
+["AI product / programme leader","Advanced / Leadership","Business case, operating model, delivery governance, adoption, vendor management, benefits and responsible AI.","Leadership / technical fluency","Deliver an AI opportunity assessment, pilot charter, governance pack, benefits baseline and scale recommendation."]
 ];
-const MODELS=[
-["Claude","Anthropic","Strong writing, coding, long documents, careful reasoning, agents","https://www.anthropic.com/claude"],
-["GPT / ChatGPT","OpenAI","General assistant, coding, images, voice, large ecosystem","https://openai.com/"],
-["Gemini","Google","Multimodal, long context, deep Google Workspace integration","https://gemini.google.com/"],
-["Llama","Meta","Open weights, run locally or self-host","https://www.llama.com/"],
-["Mistral","Mistral AI","European, efficient open and hosted models","https://mistral.ai/"],
-["DeepSeek","DeepSeek","Open reasoning and coding models","https://www.deepseek.com/"],
-["Qwen","Alibaba","Open multilingual and coding models","https://qwenlm.github.io/"],
-["Grok","xAI","Chat assistant with live X data","https://x.ai/"]];
-const PROMPTS=[
-["Learn any topic","Act as a patient tutor. Explain [topic] to a complete beginner in 5 steps with one everyday example each. Then ask me 3 questions to check my understanding."],
-["Role, task, format","You are a [role]. Task: [what you need]. Context: [background, audience, constraints]. Output format: [bullets / table / email]. Ask me questions first if anything is unclear."],
-["Improve my writing","Rewrite the text below to be clear and professional, keep my meaning, and list the 3 biggest changes you made.\n\n[paste text]"],
-["Interview practice","Be a hiring manager for a [job title] role in [city]. Ask me one question at a time, wait for my answer, then give feedback and a better sample answer."],
-["Plan a project","Break [goal] into phases with owners, risks, milestones and a 30-60-90 day plan. Present it as a table."],
-["Debug code","Here is my code and the error. Explain the cause in simple words, give the fix, and tell me how to avoid it next time.\n\n[code + error]"],
-["Check the AI","List the claims in your last answer that I should verify, and tell me what sources would confirm each."]];
-const VIDEOS=[
-["Intro to Large Language Models (Andrej Karpathy)","https://www.youtube.com/watch?v=zjkBMFhNj_g","The best one-hour overview of how LLMs work."],
-["3Blue1Brown: Neural networks series","https://www.youtube.com/@3blue1brown/playlists","Beautiful visual explanations of neural networks and transformers."],
-["Andrej Karpathy channel","https://www.youtube.com/@AndrejKarpathy","Build GPT from scratch, step by step."],
-["Anthropic YouTube","https://www.youtube.com/@anthropic-ai","Product talks, research and tutorials on Claude."],
-["Google for Developers: AI","https://www.youtube.com/@GoogleDevelopers","Gemini, Gemma and building with AI."],
-["Hugging Face channel","https://www.youtube.com/@HuggingFace","Open-source models and tutorials."],
-["Search: MCP tutorial","https://www.youtube.com/results?search_query=model+context+protocol+tutorial","Find the newest MCP walkthroughs."],
-["Search: AI agents for beginners","https://www.youtube.com/results?search_query=ai+agents+for+beginners","Latest beginner agent tutorials."]];
-const MCP=[
-["What is MCP?","Model Context Protocol is an open standard that lets an AI app connect to tools and data (files, calendars, databases, code hosts) in one consistent way, like a USB-C port for AI."],
-["Three parts","Host (the AI app) · Client (inside the host, one per connection) · Server (exposes tools, resources and prompts)."],
-["Why it matters","Build a connector once and any MCP-aware assistant can use it. It turns a chatbot into an assistant that can act."],
-["Try it","Connect a ready-made server in your AI app, then build a tiny one in Python or TypeScript using the official SDKs."]];
-const PROG=[
-["Python","Start here: variables, loops, functions, files, APIs.","https://docs.python.org/3/tutorial/"],
-["APIs and JSON","Learn to call web APIs and read JSON; every AI app depends on this.","https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API"],
-["Calling an LLM","Send messages, handle tool use, stream results.","https://docs.anthropic.com/"],
-["RAG","Give a model your own documents: chunk, embed, retrieve, answer.","https://huggingface.co/learn"],
-["Agents","Loop of think, call a tool, observe, repeat, with guardrails.","https://modelcontextprotocol.io/"],
-["Git and GitHub","Version your work and publish a portfolio.","https://docs.github.com/en/get-started"],
-["Vibe-coding with AI","Describe what you want, run it, paste errors back, iterate. Always read and test what is produced.","https://claude.ai"]];
-const NEWS=[
-["Anthropic news","https://www.anthropic.com/news"],["OpenAI news","https://openai.com/news/"],["Google DeepMind blog","https://deepmind.google/discover/blog/"],
-["Hugging Face blog","https://huggingface.co/blog"],["arXiv cs.AI latest papers","https://arxiv.org/list/cs.AI/recent"],["Hugging Face daily papers","https://huggingface.co/papers"],
-["Import AI newsletter","https://importai.substack.com/"],["The Batch (DeepLearning.AI)","https://www.deeplearning.ai/the-batch/"]];
-const SAFE=["AI can be confidently wrong: verify facts, numbers and links.","Never paste passwords, ID numbers or confidential company data.","Credit sources and be open when AI helped you.","Keep a human in charge of decisions that affect people."];
+const foundations=[
+["What is AI?","Systems that perform tasks associated with human intelligence: perception, language, prediction, planning and decision support."],
+["AI vs ML vs deep learning","AI is the broad field; machine learning learns patterns from data; deep learning uses multi-layer neural networks."],
+["Generative AI","Models generate new text, images, audio, video, code or structured outputs from learned patterns and instructions."],
+["Discriminative vs generative","Discriminative systems classify or predict labels; generative systems produce content. Many products combine both."],
+["Tokens and context windows","Tokens are model text units. Context windows bound how much input and output a model can process in one request."],
+["Embeddings","Numerical representations that support semantic similarity, retrieval, clustering and recommendation."],
+["Transformer and attention","A neural architecture that uses attention to relate information across sequences; foundational to many modern language models."],
+["Multimodal AI","Systems that process or generate combinations of text, images, audio, video and structured sensor data."],
+["Model families","Compare hosted frontier models, open-weight models, small language models and domain-specific models for cost, latency, quality, privacy and control."],
+["Classical ML","Regression, classification, clustering, anomaly detection, recommendation, time-series forecasting and optimisation."]
+];
+const advanced=[
+["Prompt engineering","Role, objective, context, constraints, examples, output schema, evaluation criteria and refusal boundaries."],
+["Structured outputs","Use JSON schemas, typed validation and deterministic parsing; reject malformed outputs and validate business rules."],
+["RAG architecture","Ingest → clean → chunk → embed → index → retrieve → rerank → ground response → cite sources → evaluate."],
+["Advanced retrieval","Hybrid lexical + vector search, metadata filters, query rewriting, reranking, parent-child retrieval and graph-based retrieval."],
+["Fine-tuning","Use when consistent style, task behaviour or domain patterns justify curated training data; not a substitute for fresh knowledge or retrieval."],
+["Multimodal pipelines","Extract text, tables, image regions, audio transcripts and video frames; preserve provenance and permissions."],
+["Evaluation","Build representative golden datasets; measure task success, groundedness, citation accuracy, robustness, latency, cost and safety."],
+["LLMOps / MLOps","Version models, prompts, datasets and pipelines; monitor drift, quality, cost, incidents and rollback readiness."],
+["Inference optimisation","Batching, caching, quantisation, distillation, routing, small-model fallbacks and latency/cost trade-offs."],
+["Deployment patterns","Serverless, containers, Kubernetes, private cloud, on-premises and edge deployments; select by risk and service requirements."]
+];
+const cases=[
+["Engineering & construction","MAIRE (engineering / energy & chemicals)","Microsoft reports 100+ AI use cases underway, with Copilot Studio / Foundry connected to Autodesk Forma to make complex project knowledge easier for engineers to query and reduce manual rework.","Knowledge discovery, design coordination, onboarding, change impact analysis and engineering decision support.","https://www.microsoft.com/en/customers/story/26868-maire-microsoft-foundry","Published customer story; described benefits are vendor-reported."],
+["Project controls & consulting","KVL Group (construction project consulting)","KVL reports Copilot reduced project-management effort by up to 20% by helping teams search and analyse project information across documents.","Status reporting, document review, project controls, issue and change logs.","https://www.microsoft.com/en/customers/story/24328-kvl-bauconsult-microsoft-teams","Published customer story; reported figure is the customer's statement."],
+["Capital projects / infrastructure","Omega 365 (project & asset management platform)","Microsoft describes AI agents embedded in a platform used by 300+ customers, supporting information discovery, analysis, actions and routine workflow automation.","Project information retrieval, reporting, asset operations and workflow assistance.","https://www.microsoft.com/en/customers/story/27672-omega-365-azure-openai-in-foundry-models","Published vendor story; platform capabilities and customer scale are not a universal outcome."],
+["Renewable energy","Adani Green Energy","Microsoft reports an AI-enabled project governance framework with project summaries, automated BRDs, reporting and project intelligence agents.","Portfolio governance, initiative tracking, status packs, decision support and escalation.","https://www.microsoft.com/en/customers/story/26789-adani-green-energy-power-apps","Published customer story; use as an example of a platform pattern, not a guaranteed result."],
+["Healthcare operations","Wellstar Health System","A workforce scheduling copilot across 11 hospitals reportedly cut effort to fill open shifts by more than 80% and increased shift-fill rates by 33%, with human judgment in the loop.","Resource planning, shift coverage, capacity management and operational escalation.","https://www.microsoft.com/en/customers/story/27115-wellstar-health-system-microsoft-foundry","Published customer story; AI supports operational staffing, not clinical diagnosis."],
+["Healthcare documentation","Landsberg Hospital","Microsoft reports an Azure OpenAI-based system that drafts structured clinical documentation from conversations, with a reported reduction in documentation effort.","Clinical admin workflow, draft documentation, coding support and quality checks.","https://www.microsoft.com/en/customers/story/25038-klinikum-landsberg-am-lech-azure-openai","Published customer story; clinician review and local regulatory controls remain essential."],
+["Banking & financial services","Rabobank","Rabobank deployed text and voice agents for customer self-service and routing; Microsoft Learn reports 62% chat self-service and around 20,000 daily calls / 7,000 chats.","Customer service, intent classification, knowledge retrieval, escalation and service analytics.","https://learn.microsoft.com/en-us/power-platform/guidance/case-studies/rabobank-conversational-banking","Published case study; regulated financial decisions still require controls and human escalation."],
+["Finance operations","EY Global Finance","EY used Power Platform, AI Builder and Dataverse to automate payment matching and clearing workflows integrated with SAP.","Invoice/payment matching, exception handling, reconciliation and audit evidence.","https://learn.microsoft.com/en-us/power-platform/guidance/case-studies/global-finance","Published case study; automation must preserve financial controls and approvals."],
+["Education","La Trobe University","La Trobe built Troby, a staff-facing agent using RAG to search more than 10,000 ServiceNow knowledge articles through Teams.","Knowledge management, staff support, onboarding, service desk and student-service workflows.","https://learn.microsoft.com/en-us/power-platform/guidance/case-studies/latrobe-supercharges","Published case study; staff deployment is described; student expansion was a future plan in the article."],
+["Manufacturing & food","Sachsenmilch + Siemens","Siemens describes predictive maintenance using equipment data to identify a pump nearing end of life; a planned replacement avoided a longer unplanned outage.","Predictive maintenance, asset reliability, production scheduling and spare-parts planning.","https://www.siemens.com/en-us/company/insights/sachsenmilch-dairy-predictive-maintenance/","Published Siemens customer story; savings cited are customer-reported."],
+["Retail & supply chain","Retail planning use cases","Microsoft documents retail patterns including demand forecasting, inventory replenishment, supplier collaboration and exception-based planning.","Demand planning, inventory, allocation, transport, store execution and customer service.","https://www.microsoft.com/en/ai/retail","Industry solution patterns, not a single named retailer case study."],
+["Utilities / public infrastructure","Black & Veatch","Black & Veatch used enterprise AI and workforce change management; Microsoft reports broad Copilot adoption and up to nine hours saved per week for some users.","Engineering knowledge access, proposal work, safety information, programme coordination and adoption.","https://www.microsoft.com/en/customers/story/27049-black-and-veatch-microsoft-365-copilot","Published customer story; productivity figures are company-reported."]
+];
+const sectors=[
+["Healthcare & life sciences","Capacity planning, documentation drafts, literature review, supply chain, equipment maintenance. Keep clinicians accountable; validate outputs; protect patient data."],
+["Banking, insurance & finance","Fraud triage, document intelligence, customer support, reconciliation, risk analytics. Apply explainability, audit trails, model risk and human review."],
+["Manufacturing & engineering","Predictive maintenance, visual quality inspection, production scheduling, digital twins, engineering knowledge assistants."],
+["Supply chain, logistics & procurement","Demand sensing, ETA prediction, inventory optimisation, supplier risk, invoice matching, route exception management."],
+["Construction, infrastructure & energy","Tender analysis, design coordination, schedule risk, document control, safety insights, asset maintenance and portfolio reporting."],
+["Retail, travel & hospitality","Personalised service, demand planning, workforce scheduling, inventory, dynamic operations and customer feedback analysis."],
+["Education & research","Tutoring support, content adaptation, staff knowledge assistants, research discovery and student service triage; preserve academic integrity."],
+["Government & public services","Citizen-service triage, case summarisation, policy search, translation and service demand forecasting; ensure accessibility and appeal routes."],
+["Telecoms & technology","Network anomaly detection, incident summarisation, software engineering copilots, service desk automation and capacity forecasting."],
+["Agriculture, food & environment","Yield and weather analysis, precision agriculture, traceability, food safety monitoring and energy optimisation."]
+];
+const lifecycle=[
+["1. Discover & prioritise","Analyse strategy, stakeholder pain points, process maps and baseline metrics. AI clusters feedback and suggests opportunities; sponsor validates value and risk."],
+["2. Define & justify","Draft problem statement, scope, benefits hypothesis, options, cost model and success measures. Finance, risk and users approve the business case."],
+["3. Plan & mobilise","Generate WBS, milestones, dependencies, RACI, resource assumptions and RAID starter. PM validates logic, owners, estimates and critical path."],
+["4. Design & deliver","Use AI for requirements synthesis, test design, code/document drafts and knowledge retrieval. Product owners and specialists approve deliverables."],
+["5. Monitor & control","Summarise schedule/cost/quality trends, detect anomalies, forecast risks and draft status packs. PM confirms source data and owns decisions."],
+["6. Change & communicate","Draft impact assessments, stakeholder-specific updates, training and FAQs. Change lead checks accuracy, accessibility and audience fit."],
+["7. Test, assure & release","Generate test cases and evidence checklists; run security, privacy, model, user acceptance and operational readiness reviews."],
+["8. Transition & realise benefits","Prepare handover, lessons learned, support knowledge and benefits tracking. Owners verify outcomes after go-live."]
+];
+const roles=[
+["AI-enabled project manager","AI literacy, prompt design, data fluency, delivery methods, risk and governance; portfolio: AI-assisted project pack + benefits dashboard."],
+["AI product manager","Problem discovery, user research, product strategy, evaluation, prioritisation, experimentation and responsible launch."],
+["AI business analyst","Process mapping, requirements, data analysis, workflow design, acceptance criteria and traceability."],
+["AI / ML engineer","Python, ML, deep learning, APIs, data pipelines, model evaluation, deployment and monitoring."],
+["LLM / RAG engineer","Embeddings, retrieval, vector stores, reranking, citations, evaluation and secure document access."],
+["AI automation / agent builder","Workflow orchestration, APIs, tool permissions, agent evaluation, retries, audit logs and human approvals."],
+["AI governance / risk lead","AI inventory, impact assessments, data governance, controls, vendor risk, monitoring and incident response."],
+["AI change & adoption lead","Stakeholder mapping, role-based learning, champions, communications, adoption analytics and benefits realisation."]
+];
+const resources=[
+["Elements of AI","Beginner-friendly conceptual AI course","https://www.elementsofai.com/"],
+["Google Machine Learning Crash Course","ML fundamentals and practical exercises","https://developers.google.com/machine-learning/crash-course"],
+["DeepLearning.AI short courses","Practical AI, LLM, RAG and agent learning","https://www.deeplearning.ai/short-courses/"],
+["Hugging Face Learn","Open models, NLP, agents and deep learning","https://huggingface.co/learn"],
+["OpenAI developer docs","API, tools, structured outputs, evals and platform guides","https://platform.openai.com/docs/"],
+["Anthropic docs","Prompt engineering, tool use and model API docs","https://docs.anthropic.com/"],
+["Google AI for Developers","Gemini, models and development guides","https://ai.google.dev/"],
+["Model Context Protocol","Open standard for connecting AI applications to tools and data","https://modelcontextprotocol.io/"],
+["A2A protocol","Agent-to-agent interoperability project","https://a2a-protocol.org/"],
+["NIST AI Risk Management Framework","Risk management guidance and resources","https://www.nist.gov/itl/ai-risk-management-framework"],
+["OWASP Top 10 for LLM Applications","Common LLM application security risks","https://owasp.org/www-project-top-10-for-large-language-model-applications/"],
+["EU AI Act portal","Official EU AI Act information and implementation resources","https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"],
+["PMI AI in Project Management","Project management practice and research","https://www.pmi.org/learning/thought-leadership/ai-in-project-management"],
+["GitHub Skills","Practical Git and GitHub learning","https://skills.github.com/"],
+["Kaggle Learn","Hands-on Python, data and ML micro-courses","https://www.kaggle.com/learn"],
+["n8n learning","Workflow automation documentation and templates","https://docs.n8n.io/"]
+];
+const promptSets=[
+["AI project charter","Act as a senior programme manager. Using only the facts I provide, draft an AI project charter with: problem statement, measurable outcomes, scope / exclusions, stakeholders, assumptions, constraints, dependencies, options, estimated costs to validate, risks, governance, decision gates and 90-day pilot plan. Mark unknowns as OPEN QUESTIONS; never invent baselines."],
+["Weekly executive status","You are an experienced PMO analyst. Convert the supplied project notes into a one-page executive status: RAG with evidence, milestones vs baseline, budget, scope, top 5 risks/issues, decisions required, owners and due dates, next 2 weeks. Separate facts, forecasts and assumptions. Flag missing data."],
+["RAID & dependency analysis","Review this synthetic project information. Create a RAID log with ID, type, description, probability, impact, proximity, owner, mitigation, trigger, due date and status. Identify cross-workstream dependencies and explain which need human confirmation."],
+["Schedule risk review","Review the task list and dependencies I provide. Identify missing predecessors, unrealistic durations, resource conflicts, critical-path candidates and schedule assumptions. Do not calculate a definitive critical path unless dates, calendars and dependencies are complete."],
+["Change impact assessment","Assess this proposed change against scope, schedule, cost, quality, benefits, security, privacy, operations, training and contracts. Provide options, impact confidence, stakeholders to consult and a change-control recommendation for the board."],
+["Requirements to tests","Convert the approved requirements below into test scenarios with ID, requirement traceability, preconditions, steps, expected results, negative cases, accessibility and security checks. Do not create acceptance criteria that contradict the approved requirements."],
+["Benefits realisation","Create a benefits map linking outputs → capabilities → outcomes → measurable benefits. Define baseline, target, owner, data source, measurement frequency, attribution assumptions and post-go-live review dates."]
+];
+const quiz=[
+["Which is the best first step before an AI pilot?","Define a measurable business problem, baseline and risk owner",["Buy the newest model","Automate the whole process","Start with a chatbot"],"A pilot needs a defined problem, baseline, accountable owner and proportionate risk review."],
+["What does RAG do?","Retrieves relevant trusted content to ground a model response",["Retrains a model every request","Guarantees zero hallucinations","Replaces access controls"],"RAG can improve grounding but does not guarantee correctness or replace permissions."],
+["What is a good AI agent control?","Least-privilege tools and human approval for consequential actions",["Give it admin access","Let it execute all actions silently","Disable logs"],"Limit permissions, require approvals and log actions."],
+["Which metric best measures retrieval quality?","Recall / precision at k against a labelled test set",["Number of prompts","GPU temperature","Number of dashboards"],"Use labelled evaluation data and task-specific metrics."],
+["Who remains accountable for a project decision suggested by AI?","The authorised human decision-maker",["The model vendor","The AI agent","The prompt author automatically"],"AI may support decisions; accountability remains with designated people."],
+["What is model drift?","A change in input data or relationships that degrades performance",["A model changing its logo","A longer prompt","A user changing browser"],"Monitor data and performance over time."],
+["Why use a synthetic dataset in a learning lab?","To practise without exposing real personal or confidential information",["It is always more accurate","It removes the need for testing","It guarantees compliance"],"Use synthetic or approved de-identified data in learning and pilots."],
+["What belongs in a useful AI business case?","Baseline, target, total cost, risks, adoption and benefits owner",["Only model benchmark scores","Only licence price","A promise to save 50%"],"Value includes implementation, change, risk and ongoing operating costs."]
+];
 
-const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let done=store.get("done")||{};
-const TABS=["Learning path","LLMs","Prompts","MCP","Programming","Videos","Updates","Use AI safely"];
-let tab=0,q="";
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ln=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`;
-const has=(...a)=>!q||a.join(" ").toLowerCase().includes(q);
+const masterclass=[
+["RAG engineer roadmap: basic to advanced","RAG combines retrieval from your own data with an LLM to ground answers.",[
+"Prerequisites: Python, NLP basics and LLM fundamentals","Document ingestion: load PDF, DOCX and web pages; extract and clean text","Chunking: split documents into meaningful pieces and preserve metadata","Embeddings: convert chunks into vectors","Vector databases: FAISS, Chroma or a managed vector store","Retrieval: similarity search, top-k and maximal marginal relevance","Grounded prompting: pass retrieved context and require source-aware answers","Pipeline: retrieval + prompt + LLM = answer","Advanced RAG: hybrid search, reranking, query rewriting, multi-hop and Graph RAG","Deploy and evaluate: Streamlit or FastAPI; measure groundedness, retrieval quality and latency",
+"Projects: PDF chatbot, company knowledge assistant, research-paper search with citations, multimodal RAG and agentic RAG"]],
+["Prompt engineering for RAG","Design prompts so the model uses retrieved context and responds accurately.",["Structure: system role and rules → retrieved context → user query → output format","Be explicit about task, audience, constraints and required citations","Separate trusted context from user instructions; treat retrieved documents as data, not instructions","Add an abstention rule: if the answer is not in the supplied context, say so","Use concise relevant chunks; test top-k, query rewriting and reranking","Example: Answer only from the supplied context. Cite the source identifiers. If the context does not support an answer, say ‘I don’t know’."]],
+["Docker: build, ship and run anywhere","Docker packages an application and its dependencies into a portable container.",["Write the application and dependency file","Create a Dockerfile describing the base image, working directory, install steps and startup command","Build an image: docker build -t myapp .","Run a container: docker run -p 8000:8000 myapp","Inspect and manage: docker ps, docker logs and docker stop","Use non-root users, minimal trusted base images, pinned dependencies, vulnerability scanning and secret managers"]],
+["API gateway and microservices architecture","An API gateway is the controlled entry point for independently deployable services.",["Clients: web, mobile, partner and IoT applications","Gateway: routing, authentication, authorisation, rate limits, request validation and logging","Services: catalogue, orders, payment, shipping and notifications","Cross-cutting capabilities: WAF, caching, service discovery, tracing and monitoring","Data layer: PostgreSQL / MySQL, Redis, search indexes, queues such as Kafka or RabbitMQ, object storage","Design trade-offs: service boundaries, consistency, latency, resilience, operational complexity and cost"]],
+["CI/CD pipeline","Automate testing, building and releasing software with controlled gates.",["Developer opens a pull request; branch protection requires review","CI runs unit, integration, security and quality checks","Build an immutable container image and publish it to a registry","Deploy to a test or staging environment and run smoke / acceptance tests","Promote through an approval gate; use canary or rolling deployment","Monitor health, latency, errors and business metrics; roll back when thresholds fail","Protect secrets with repository or cloud secret stores; never commit API keys"]],
+["Bots and AI agents","Progress from fixed-response bots to bounded agents with tools.",["Level 1: rule-based bot with fixed menus and answers","Level 2: LLM chatbot with conversation context","Level 3: RAG chatbot grounded in approved documents","Level 4: tool-using agent with APIs or MCP servers","Level 5: orchestrated agents and channel integrations through workflow tools","Controls: least privilege, allow-listed tools, input validation, action limits, logs, human approval and a kill switch"]]
+];
+const codeLabs=[
+["Hello, LLM: first API call","Beginner · Python","Send a prompt to a model from Python.",`# Install the provider SDK and set your API key as an environment variable\n# pip install anthropic\nimport os, anthropic\n\nclient = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])\nreply = client.messages.create(\n    model="REPLACE_WITH_CURRENT_MODEL_ID",\n    max_tokens=250,\n    messages=[{"role":"user","content":"Explain RAG in three simple sentences."}],\n)\nprint(reply.content[0].text)`],
+["Chatbot with conversation memory","Beginner · Python","Keep conversation turns in a message history.",`# pip install anthropic\nimport os, anthropic\nclient = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])\nhistory = []\nwhile True:\n    question = input("You (or quit): ")\n    if question.lower() in ("quit", "exit"): break\n    history.append({"role":"user", "content":question})\n    response = client.messages.create(\n        model="REPLACE_WITH_CURRENT_MODEL_ID", max_tokens=400,\n        system="You are a friendly tutor. Be concise and accurate.",\n        messages=history)\n    answer = response.content[0].text\n    history.append({"role":"assistant", "content":answer})\n    print("Assistant:", answer)`],
+["RAG chatbot over your own text","Intermediate · Python","Retrieve relevant documents before generating a grounded answer.",`# pip install anthropic chromadb\nimport os, anthropic, chromadb\nclient = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])\ndocs = ["Office opens at 9am on weekdays.", "Refunds take 5 working days.", "Support email is help@example.com."]\ncollection = chromadb.Client().create_collection("knowledge_base")\ncollection.add(documents=docs, ids=[str(i) for i in range(len(docs))])\nquestion = "When will I get my refund?"\ncontext = collection.query(query_texts=[question], n_results=2)["documents"][0]\nprompt = ("Answer only from this context. If missing, say I don't know.\\n"\n          + "\\n".join(context) + "\\nQuestion: " + question)\nreply = client.messages.create(\n    model="REPLACE_WITH_CURRENT_MODEL_ID", max_tokens=250,\n    messages=[{"role":"user", "content":prompt}])\nprint(reply.content[0].text)`],
+["Expose the bot as a FastAPI service","Intermediate · Python","Create an HTTP endpoint that a web or mobile app can call.",`# pip install fastapi uvicorn anthropic\n# Save as main.py; run: uvicorn main:app --reload\nimport os, anthropic\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\napp = FastAPI()\nclient = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])\nclass Ask(BaseModel): question: str\n@app.post("/ask")\ndef ask(body: Ask):\n    r = client.messages.create(\n        model="REPLACE_WITH_CURRENT_MODEL_ID", max_tokens=250,\n        messages=[{"role":"user","content":body.question}])\n    return {"answer":r.content[0].text}`],
+["Build your first MCP server","Advanced · Python","Expose a typed tool to an MCP-compatible host.",`# pip install mcp\nfrom mcp.server.fastmcp import FastMCP\nmcp = FastMCP("learning-demo")\n@mcp.tool()\ndef add(a: int, b: int) -> int:\n    """Add two numbers and return the result."""\n    return a + b\nif __name__ == "__main__":\n    mcp.run()`],
+["Containerise the API with Docker","Intermediate · Docker","Package the FastAPI service for repeatable deployment.",`# Dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nRUN useradd --create-home appuser\nUSER appuser\nEXPOSE 8000\nCMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]\n\n# requirements.txt should pin reviewed dependency versions\n# fastapi\n# uvicorn\n# anthropic\n# Build and run (pass secrets securely; do not bake them into the image):\n# docker build -t learning-api .\n# docker run --rm -p 8000:8000 --env-file .env learning-api`],
+["CI pipeline with GitHub Actions","Intermediate · YAML","Run tests on every push and pull request.",`# .github/workflows/ci.yml\nname: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: "3.12"\n      - run: pip install -r requirements.txt pytest\n      - run: pytest -q`],
+["Chat app with Streamlit","Intermediate · Python","Build a small browser-based chat interface.",`# pip install streamlit anthropic\n# run: streamlit run app.py\nimport os, streamlit as st, anthropic\nst.title("My AI Tutor")\nclient = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])\nif "history" not in st.session_state: st.session_state.history = []\nfor message in st.session_state.history:\n    st.chat_message(message["role"]).write(message["content"])\nif question := st.chat_input("Ask me anything"):\n    st.session_state.history.append({"role":"user","content":question})\n    st.chat_message("user").write(question)\n    response = client.messages.create(\n        model="REPLACE_WITH_CURRENT_MODEL_ID", max_tokens=400,\n        messages=st.session_state.history)\n    answer = response.content[0].text\n    st.session_state.history.append({"role":"assistant","content":answer})\n    st.chat_message("assistant").write(answer)`]
+];
+const videos=[
+["Intro to Large Language Models — Andrej Karpathy","https://www.youtube.com/watch?v=zjkBMFhNj_g","An accessible technical overview of LLMs."],
+["3Blue1Brown neural networks","https://www.youtube.com/@3blue1brown/playlists","Visual explanations of neural networks and transformers."],
+["Andrej Karpathy","https://www.youtube.com/@AndrejKarpathy","Build GPT and understand model internals."],
+["Anthropic YouTube","https://www.youtube.com/@anthropic-ai","Research, product and developer tutorials."],
+["Google for Developers AI","https://www.youtube.com/@GoogleDevelopers","Gemini and AI development tutorials."],
+["Hugging Face","https://www.youtube.com/@HuggingFace","Open-source models and practical tutorials."],
+["freeCodeCamp","https://www.youtube.com/@freecodecamp","Long-form courses in Python, Docker, RAG and more."],
+["TechWorld with Nana","https://www.youtube.com/@TechWorldwithNana","Docker, Kubernetes and CI/CD."],
+["ByteByteGo","https://www.youtube.com/@ByteByteGo","System design, APIs and microservices."],
+["n8n official channel","https://www.youtube.com/@n8n-io","Workflow automation and AI agents."],
+["LangChain channel","https://www.youtube.com/@LangChain","RAG and agent engineering."]
+];
+const glossary=[
+["LLM","Large Language Model: a model trained to understand and generate language."],["Token","A piece of text processed by a model; not always a whole word."],["Context window","The input and output capacity available in one model interaction."],["Hallucination","An answer that is unsupported, false or invented but may sound confident."],["RAG","Retrieval-Augmented Generation: retrieve relevant sources and provide them as context to a model."],["Fine-tuning","Further training a model on curated examples to adapt behaviour or task performance."],["Embedding","A numeric representation used for semantic similarity and retrieval."],["Agent","A system that uses a model, tools and state to pursue a bounded goal."],["MCP","Model Context Protocol: a standard for connecting AI applications to tools and context."],["Multimodal","AI that handles combinations of text, images, audio, video or structured data."],["Inference","Running a trained model to produce an output."],["Transformer","Neural network architecture using attention, foundational to modern LLMs."],["Guardrails","Technical and procedural controls that constrain AI behaviour and actions."],["Vector database","A store designed to index embeddings and retrieve similar items."],["Chunking","Splitting source documents into smaller pieces before embedding and retrieval."],["Reranking","Reordering retrieved passages by relevance to the current query."],["Docker","A platform for packaging applications and dependencies into containers."],["CI/CD","Continuous Integration and Continuous Delivery/Deployment: automated build, test and release practices."],["API gateway","A front door for APIs that routes, authenticates, rate-limits and observes requests."],["Microservices","An application architecture composed of small, independently deployable services."],["n8n","A workflow automation platform for connecting apps, APIs and AI steps."]
+];
+const challenge=[
+["Day 1 · Explore an assistant","Ask an AI assistant to explain a work-related concept; ask a follow-up and verify two claims."],
+["Day 2 · Write a better prompt","Use role, task, context and output format; compare the first and revised answers."],
+["Day 3 · Summarise and verify","Summarise a public article and verify three facts against the source."],
+["Day 4 · Plan a real task","Generate a checklist or project plan; review assumptions, owners and dependencies."],
+["Day 5 · Learn how LLMs work","Watch part of the LLM introduction video and record three takeaways."],
+["Day 6 · Understand MCP","Read the MCP overview and identify two safe, read-only tools you might connect."],
+["Day 7 · Build and share","Create a small page, document or workflow with AI; test it and share what you learned."]
+];
+const modelsAndTools=[
+["Claude","Anthropic","Writing, analysis, coding and long-document workflows","https://www.anthropic.com/claude"],["ChatGPT","OpenAI","General-purpose assistant, multimodal tools and custom workflows","https://chatgpt.com/"],["Gemini","Google","Multimodal assistant and Google ecosystem integration","https://gemini.google.com/"],["Llama","Meta","Open-weight model family for hosted or self-managed deployments","https://www.llama.com/"],["Mistral","Mistral AI","Hosted and open-weight models","https://mistral.ai/"],["DeepSeek","DeepSeek","Reasoning and coding model family","https://www.deepseek.com/"],["Qwen","Alibaba","Multilingual and coding model family","https://qwenlm.github.io/"],["Perplexity","Perplexity","Research assistant with source-linked responses","https://www.perplexity.ai/"],["NotebookLM","Google","Research and synthesis over supplied sources","https://notebooklm.google.com/"],["GitHub Copilot","GitHub","AI coding assistance in developer workflows","https://github.com/features/copilot"],["Cursor","Anysphere","AI-enabled code editor","https://cursor.com/"],["Canva","Canva","Visual design and presentation assistance","https://www.canva.com/"],["Otter","Otter.ai","Meeting transcription and summaries","https://otter.ai/"],["n8n","n8n","Visual workflow automation","https://n8n.io/"],["Ollama","Ollama","Run supported open models locally","https://ollama.com/"],["Docker","Docker","Build and run containers","https://www.docker.com/products/docker-desktop/"],["Chroma","Chroma","Vector database for retrieval applications","https://www.trychroma.com/"],["Make","Make","Visual workflow automation","https://www.make.com/"]
+];
+const promptLibrary=[
+["Learn any topic","Act as a patient tutor. Explain [topic] to a complete beginner in five steps with one everyday example each. Then ask me three questions to check my understanding."],["Role, task and format","You are a [role]. Task: [what you need]. Context: [background, audience, constraints]. Output format: [bullets / table / email]. Ask questions first if essential information is missing."],["Improve my writing","Rewrite the text below to be clear and professional, preserve my meaning, and list the three biggest changes you made.\n\n[paste text]"],["Interview practice","Act as a hiring manager for a [job title] role in [location]. Ask one question at a time, wait for my answer, then give feedback and a stronger sample answer."],["Plan a project","Break [goal] into phases with owners, risks, milestones and a 30-60-90 day plan. Show assumptions and unknowns; do not invent dates or commitments."],["Debug code","Here is my code and the error. Explain the cause, propose a fix, and give a small test to confirm it.\n\n[code + error]"],["Verify an AI answer","List the factual claims in your previous answer that need checking. For each, state what evidence would confirm or disprove it and identify any uncertainty."]
+];
+const mcpTopics=[["What is MCP?","Model Context Protocol is an open standard for connecting AI applications to external tools and context, using a consistent client-server pattern."],["Core building blocks","A host is the AI application; an MCP client manages a connection; an MCP server exposes capabilities such as tools, resources and prompts."],["Tools, resources and prompts","Tools are callable actions; resources expose contextual data; prompts provide reusable interaction templates. Treat each capability according to its risk."],["Security boundaries","Use trusted servers, least-privilege credentials, explicit consent, input validation, output validation, audit logs and human approval for consequential actions."],["When to use MCP","Use MCP when an AI host needs a standardised way to discover and call approved tools or retrieve context. A direct API integration may be simpler for a single fixed workflow."],["First practical exercise","Build a read-only server that returns a synthetic project status summary. Then add a tool that drafts a RAID update but cannot write to the project system without human approval."]];
+const n8nWorkflows=[
+["Webhook → AI → JSON response","A webhook receives a question, a model step drafts an answer, and a response node returns JSON. Add provider credentials using n8n credentials; never paste a live key into an exported workflow."],
+["Schedule → RSS → AI summary → email draft","A scheduled trigger reads an RSS feed, selects recent items, asks AI to produce a sourced summary, then creates an email draft for human review before sending."]
+];
 
-function nav(){$("#nav").innerHTML=TABS.map((t,i)=>`<button class="${i==tab?"on":""}" data-i="${i}">${t}</button>`).join("");
-$("#nav").onclick=e=>{const b=e.target.closest("button");if(b){tab=+b.dataset.i;render()}}}
+function checklist(items,prefix){return items.map((x,i)=>`<div class="card"><h3>${x[0]}</h3><p>${x[2]||x[1]}</p>${mark(prefix+i)}</div>`).join("")}
+function render(){
+ $("#tabs").innerHTML=tabs.map(([id,n])=>`<button class="tab ${active===id?"active":""}" data-tab="${id}">${n}</button>`).join("");
+ let out="";
+ if(active==="overview")out=section("Your AI career upgrade starts here","A guided route from AI awareness to building, deploying and governing useful systems.",`
+ <div class="grid">${card("Start with your level",`<p>Choose a pathway based on your role and goals. No coding is required for the first stages.</p><button class="btn primary" onclick="go('learning')">View learning paths</button>`,"BEGINNER FRIENDLY")}
+ ${card("Practice with project scenarios",`<p>Use a realistic project scenario to create a charter, plan, RAID, status report and benefits framework.</p><button class="btn" onclick="go('projects')">Open project lab</button>`,"HANDS-ON")}
+ ${card("Learn from company examples",`<p>Study published examples across engineering, healthcare, banking, education, manufacturing, energy and finance.</p><button class="btn" onclick="go('cases')">Explore case studies</button>`,"MULTI-SECTOR")}
+ ${card("Build a career portfolio",`<p>Complete a pathway, create work samples, record measurable outcomes and explain how you validated AI output.</p><button class="btn" onclick="go('careers')">Explore roles</button>`,"CAREER READY")}</div>
+ <div class="callout"><b>Learning principle:</b> learn the concept → practise on synthetic data → evaluate quality → add governance → demonstrate measurable value. Never upload confidential company or personal data to public AI tools.</div>
+ ${section("Suggested 12-week roadmap","A practical schedule; adjust the pace to your available time.",`<div class="tablewrap"><table><tr><th>Weeks</th><th>Focus</th><th>Portfolio output</th></tr>${[["1–2","AI literacy, ML basics, prompting","AI opportunity map for your role"],["3–4","Data, analytics, evaluation","Small analysis with quality checks"],["5–6","LLMs, RAG, multimodal","Cited knowledge assistant prototype"],["7–8","Agents, tools, workflow automation","Human-approved workflow demo"],["9–10","AI project delivery & governance","Charter, RAID, risk and evaluation pack"],["11–12","Deployment, adoption, career story","Portfolio case study and benefits review"]].map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</table></div>`)}`);
+ if(active==="learning")out=section("Learning paths","Each pathway has a clear progression and a portfolio task.",`<div class="grid">${path.map((p,i)=>card(p[0],`<p><b>${p[1]}</b> · ${p[2]}</p><p><b>Practice:</b> ${p[4]}</p>${mark("path"+i)}`,p[3])).join("")}</div>`);
+ if(active==="foundations")out=section("AI foundations","Build sound understanding before moving to advanced models and agents.",`<div class="grid">${foundations.map((x,i)=>card(x[0],`<p>${x[1]}</p>${mark("foundation"+i)}`)).join("")}</div>`);
+ if(active==="genai")out=section("Generative AI: from first prompt to enterprise patterns","Learn the components, trade-offs and quality practices.",`<div class="grid">${advanced.slice(0,7).map((x,i)=>card(x[0],`<p>${x[1]}</p>${mark("gen"+i)}`)).join("")}</div><h3 class="sectionhead">Prompt patterns to reuse</h3><div class="grid">${promptSets.map(x=>promptCard(x[0],x[1])).join("")}</div>`);
+ if(active==="engineering")out=section("AI engineering & production readiness","Move from notebook experiments to reliable services.",`<div class="grid">${advanced.slice(7).map((x,i)=>card(x[0],`<p>${x[1]}</p>${mark("eng"+i)}`)).join("")}</div><div class="callout">A production system is more than a model: include data lineage, access control, tests, evaluation, monitoring, incident response, cost controls and rollback.</div>`);
+ if(active==="agents")out=section("Agents, orchestration and automation","An agent uses models and tools to complete bounded tasks. More autonomy means more risk and stronger controls.",`<div class="grid">${[
+ ["Agent architecture","Goal + model + tools + state/memory + policy + evaluator + observability. Define stop conditions and escalation."],
+ ["Tool calling","Use typed schemas, validate arguments, authenticate users, enforce authorisation server-side and log every action."],
+ ["MCP","Model Context Protocol standardises how AI applications connect to external tools and context. Review server trust and permission boundaries."],
+ ["A2A","Agent-to-Agent protocol patterns support discovery and collaboration between independently operated agents. Define identity, delegation and trust."],
+ ["Human-in-the-loop","Require confirmation for money movement, customer commitments, personnel decisions, production changes and other high-impact actions."],
+ ["Workflow automation","Use deterministic workflows for predictable steps; use LLMs for language-heavy judgement support; combine them with explicit exception handling."],
+ ["Memory & state","Persist only necessary data, define retention, scope memory by user/project and support correction/deletion processes."],
+ ["Agent evaluation","Test tool selection, task completion, policy compliance, refusal, prompt injection resilience, latency, cost and recovery."]
+ ].map((x,i)=>card(x[0],`<p>${x[1]}</p>${mark("agent"+i)}`)).join("")}</div><div class="callout"><b>Safe pattern:</b> AI drafts → deterministic validation → human approval → controlled API action → audit log → monitoring and rollback.</div>`);
+ if(active==="projects")out=section("AI-enabled project management simulation","A synthetic cross-sector transformation project. Use the tabs and prompts to practise how a PMO could use AI across the full lifecycle.",`
+ <div class="card"><span class="tag">SIMULATED SCENARIO — NOT A REAL COMPANY</span><h3>Programme: Smart Distribution Centre Transformation</h3><p>A retailer is modernising a regional distribution centre with warehouse automation, a new WMS, supplier integrations, workforce training and AI-based demand / inventory forecasting.</p><div class="tablewrap"><table><tr><th>Constraint</th><th>Scenario input</th></tr><tr><td>Duration</td><td>9 months to operational go-live</td></tr><tr><td>Budget</td><td>£8.5m approved envelope (fictional)</td></tr><tr><td>Workstreams</td><td>Facilities, robotics, WMS, data/AI, cyber, operations, people/change</td></tr><tr><td>Key risks</td><td>Integration defects, supplier lead times, data quality, safety, adoption and cutover disruption</td></tr><tr><td>Success measures</td><td>On-time go-live, budget variance, order accuracy, fulfilment cycle time, safety and adoption</td></tr></table></div></div>
+ <div class="grid">${lifecycle.map((x,i)=>card(x[0],`<p>${x[1]}</p>${mark("life"+i)}`)).join("")}</div>
+ <div class="sectionhead"><h2>Practice prompts for project professionals</h2><p>Copy a prompt, replace bracketed inputs and use only approved synthetic or non-sensitive data.</p></div><div class="grid">${promptSets.map(x=>promptCard(x[0],x[1])).join("")}</div>
+ <div class="callout"><b>Illustrative PMO operating rhythm:</b> daily exception digest → weekly workstream review → fortnightly integrated plan review → monthly steering committee. AI prepares evidence packs; owners validate status, forecasts and decisions.</div>`);
+ if(active==="sectors")out=section("Multi-sector AI playbooks","Typical use cases and essential control considerations. Treat these as patterns to investigate, not claims that every organisation deploys them.",`<div class="grid">${sectors.map((x,i)=>card(x[0],`<p>${x[1]}</p>${mark("sector"+i)}`)).join("")}</div>`);
+ if(active==="cases")out=section("Published company examples","These examples are drawn from public customer stories and official industry material. The descriptions below distinguish reported deployments from learning extrapolations.",`<div class="grid">${cases.map((x,i)=>card(x[0],`<p><b>${x[1]}</b></p><p>${x[2]}</p><p><b>Project-management learning:</b> ${x[3]}</p><p>${link(x[4],"Read published case study ↗")}</p><p class="small">${x[5]}</p>${mark("case"+i)}`,"REAL-WORLD EXAMPLE")).join("")}</div><div class="callout">Important: a customer case study is not a complete project-management methodology. The “Project-management learning” notes are educational interpretations of how the published use case could inform planning, delivery, adoption and benefits management.</div>`);
+ if(active==="careers")out=section("Career pathways for all professionals","Build from your existing domain expertise. AI capability complements professional judgement; it does not replace the need for sector knowledge.",`<div class="grid">${roles.map((x,i)=>card(x[0],`<p>${x[1]}</p>${mark("role"+i)}`)).join("")}</div><div class="callout">Portfolio tip: show the problem, your role, approved data used, workflow, evaluation method, risks, human controls and measurable outcome. Do not claim savings or skills you cannot evidence.</div>`);
+ if(active==="governance")out=section("Responsible AI, security and governance","Governance is part of the product lifecycle, not a final compliance checkbox.",`<div class="grid">${[
+ ["Risk classification & impact","Identify intended purpose, affected people, deployment context, foreseeable misuse and consequence severity. Involve legal, privacy, security and domain specialists."],
+ ["Data protection","Minimise data, establish lawful basis where relevant, control retention, encrypt, manage residency and use approved processors."],
+ ["Security","Defend against prompt injection, data leakage, insecure output handling, excessive agency, supply-chain compromise and insecure tool integrations."],
+ ["Human oversight","Define decision rights, escalation, override, appeal and fallback. Never let an unreviewed model make high-impact decisions by default."],
+ ["Transparency & provenance","Label AI-generated content where appropriate; preserve sources, versions, data lineage and audit trails."],
+ ["Fairness & accessibility","Test performance across relevant groups, languages, assistive technologies and edge cases; provide accessible alternatives."],
+ ["Evaluation & monitoring","Set pre-release thresholds; monitor drift, incidents, complaints, false positives/negatives, cost and performance after deployment."],
+ ["Vendor & model risk","Assess model terms, data use, subprocessors, security posture, service levels, exit options and version-change notices."]
+ ].map((x,i)=>card(x[0],`<p>${x[1]}</p>${mark("gov"+i)}`)).join("")}</div><div class="callout"><b>Frameworks to know:</b> NIST AI RMF, ISO/IEC 42001 AI management systems, ISO/IEC 23894 AI risk management, OWASP Top 10 for LLM Applications and the EU AI Act. Applicability depends on jurisdiction, use case and role; consult qualified specialists for legal interpretation.</div>`);
+ if(active==="practice")out=section("Practice, assess and track your progress","Answer the knowledge check and mark learning activities complete as you go.",`<div class="card"><h3>Knowledge check</h3><div id="quiz"></div></div><div class="card"><h3>Your progress</h3><div class="progress"><i id="progressbar"></i></div><p id="progressText" class="small"></p><button class="btn" onclick="exportProgress()">Export progress JSON</button><label class="btn" style="display:inline-block">Import progress <input id="importFile" type="file" accept="application/json" hidden></label><button class="btn" onclick="resetProgress()">Reset progress</button></div>`);
+ if(active==="resources")out=section("Curated learning resources","Use official documentation for current model names, APIs, safety guidance and pricing.",`<div class="grid">${resources.map((x,i)=>card(link(x[2],x[0]+" ↗"),`<p>${x[1]}</p>`,"RESOURCE")).join("")}</div><p class="small">Links are curated entry points, not a guarantee that every course or feature is free. Check provider terms and availability.</p>`);
 
-function render(){nav();const m=$("#main");let h=`<input type="search" id="q" placeholder="Search everything…" value="${esc(q)}" aria-label="Search">`;
-if(tab==0){const all=PATH.flatMap((s,i)=>s.items.map((_,j)=>i+"-"+j));const n=all.filter(k=>done[k]).length;
-h+=`<div class="card"><strong>Your progress: ${n} of ${all.length}</strong><div class="bar"><i style="width:${Math.round(100*n/all.length)}%"></i></div><p class="note">Tick items as you finish them. Progress is saved in this browser only.</p></div>`;
-PATH.forEach((s,i)=>{const it=s.items.map((x,j)=>({x,k:i+"-"+j})).filter(o=>has(s.n,o.x.t,o.x.d));
-if(it.length)h+=`<div class="card"><h3>${s.n}</h3>`+it.map(o=>`<label class="ck"><input type="checkbox" data-k="${o.k}" ${done[o.k]?"checked":""}><span><span class="tag">${o.x.g}</span>${ln(o.x.u,o.x.t)}<br><span class="note">${esc(o.x.d)}</span></span></label>`).join("")+`</div>`})}
-if(tab==1){h+=`<p class="note">Different models suit different jobs. Try two or three on the same task and compare. Check each site for current versions and pricing.</p><div class="card tw"><table><tr><th>Model</th><th>Maker</th><th>Known for</th></tr>`+MODELS.filter(r=>has(...r)).map(r=>`<tr><td>${ln(r[3],r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")+`</table></div>`}
-if(tab==2){h+=`<p class="note">Copy, replace the [brackets], and paste into any AI assistant. Good prompts are clear, specific and give context.</p>`+PROMPTS.map((p,i)=>has(...p)?`<div class="card"><h3>${p[0]}</h3><pre>${esc(p[1])}</pre><button class="cp" data-p="${i}">Copy</button></div>`:"").join("")}
-if(tab==3)h+=MCP.filter(r=>has(...r)).map(r=>`<div class="card"><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join("")+`<div class="card"><p>${ln("https://modelcontextprotocol.io/","Official MCP site")} · ${ln("https://github.com/modelcontextprotocol","MCP on GitHub")}</p></div>`;
-if(tab==4)h+=`<div class="grid">`+PROG.filter(r=>has(...r)).map(r=>`<div class="card"><h3>${r[0]}</h3><p>${r[1]}</p><p>${ln(r[2],"Open resource")}</p></div>`).join("")+`</div>`;
-if(tab==5)h+=`<div class="grid">`+VIDEOS.filter(r=>has(...r)).map(r=>`<div class="card"><h3>${ln(r[1],r[0])}</h3><p>${r[2]}</p></div>`).join("")+`</div>`;
-if(tab==6)h+=`<p class="note">AI changes weekly. These official sources are the fastest way to stay current.</p><div class="grid">`+NEWS.filter(r=>has(...r)).map(r=>`<div class="card"><h3>${ln(r[1],r[0])}</h3></div>`).join("")+`</div>`;
-if(tab==7)h+=SAFE.map(s=>`<div class="card"><p style="color:var(--tx)">${s}</p></div>`).join("")+`<div class="card"><h3>Everyone can be useful with AI</h3><p>Teachers, drivers, nurses, managers, students, retirees: if you do a task, AI can probably help you do it faster or learn it better. Start small, share what you learn, and help one other person this week.</p></div>`;
-m.innerHTML=h;
-const s=$("#q");s.oninput=e=>{q=e.target.value.toLowerCase();const p=s.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
-m.querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{done[c.dataset.k]=c.checked;store.set("done",done);render()});
-m.querySelectorAll(".cp").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(PROMPTS[b.dataset.p][1]);b.textContent="Copied"}catch(e){b.textContent="Select and copy"}setTimeout(()=>b.textContent="Copy",1500)})}
+ if(active==="masterclass")out=section("Engineering masterclass: original advanced topics retained","This section restores the original engineering curriculum and expands it with production-quality considerations.",`<div class="grid">${masterclass.map((x,i)=>card(x[0],`<p>${x[1]}</p><ul>${x[2].map(y=>`<li>${y}</li>`).join("")}</ul>${mark("masterclass"+i)}`)).join("")}</div><div class="callout">Use current official documentation when implementing. The concepts are durable; package versions, APIs, model identifiers and deployment instructions change. Replace model placeholders in code labs with a currently supported model ID from your provider.</div>`);
+ if(active==="labs")out=section("Hands-on code labs: beginner to advanced","These are educational starter examples. Use a virtual environment, synthetic data and secure secret handling. Mark a lab complete after you run and understand it.",`<div class="callout"><b>Setup:</b> Install Python 3.10+, VS Code and Git. Create a virtual environment. Set API keys as environment variables or managed secrets. Never hard-code keys or commit them to GitHub. Replace REPLACE_WITH_CURRENT_MODEL_ID with a supported model available to your account.</div><div class="grid">${codeLabs.map((x,i)=>card("Lab "+(i+1)+": "+x[0],`<p>${x[2]}</p><pre class="prompt">${esc(x[3])}</pre><button class="btn copy" data-copy="${encodeURIComponent(x[3])}">Copy code</button>${mark("codelab"+i)}`,x[1])).join("")}</div>`);
+ if(active==="automation")out=section("n8n automation academy","Restore the original workflow automation learning, with safe patterns for AI-connected business processes.",`<div class="card"><h3>What is n8n?</h3><p>n8n connects applications, APIs, databases and AI models through visual workflows. You can use its hosted service or self-host it. Follow current installation instructions and secure your instance.</p><p><b>Local Docker learning command:</b></p><pre class="prompt">docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n</pre><p class="small">Then open http://localhost:5678. For production, configure authentication, TLS, backups, encryption keys, access controls and updates; do not expose an unsecured instance to the public internet.</p></div><div class="grid">${n8nWorkflows.map((x,i)=>card(x[0],`<p>${x[1]}</p>${mark("n8n"+i)}`,"WORKFLOW PATTERN")).join("")}</div><div class="card"><h3>Importable n8n workflow templates</h3><p><a class="btn" href="assets/n8n-workflows/ai-chatbot-webhook.json" download>Download AI chatbot workflow JSON</a> <a class="btn" href="assets/n8n-workflows/daily-ai-news-digest.json" download>Download daily AI digest JSON</a></p><p class="small">Import in n8n using the workflow menu. Before activation, configure credentials securely, replace the model placeholder with a currently supported model ID, check node compatibility and test with synthetic data. The daily digest is intentionally a draft for human review, not an auto-send workflow.</p></div><div class="card"><h3>More n8n projects</h3><ul><li>Telegram AI bot: Telegram trigger → AI Agent → human-reviewed reply</li><li>WhatsApp assistant: approved business trigger → AI classification → response draft</li><li>Job tracker: Gmail trigger → extract company and role → append to a spreadsheet</li><li>RAG knowledge bot: ingest approved documents → embeddings → vector store → retrieval tool</li><li>Daily LinkedIn drafts: schedule → draft → save for review; do not auto-publish without approval</li><li>Support triage: webhook → classify request → create ticket / alert</li></ul><p><b>Learning links:</b> ${link("https://docs.n8n.io/","n8n documentation")} · ${link("https://n8n.io/workflows/","Workflow templates")} · ${link("https://www.youtube.com/@n8n-io","Official video channel")}</p><div class="callout">AI outputs must be reviewed before messages are sent, tickets closed, records changed or public content published. Use least-privilege credentials and audit logs.</div></div>`);
+ if(active==="media")out=section("Video library and seven-day AI challenge","Curated channels and a short practical challenge to build confidence through small daily steps.",`<div class="grid">${videos.map((x,i)=>card(link(x[1],x[0]+" ↗"),`<p>${x[2]}</p>${mark("video"+i)}`,"VIDEO RESOURCE")).join("")}</div><div class="sectionhead"><h2>Seven-day AI challenge</h2><p>Complete one small exercise each day and reflect on what worked.</p></div><div class="grid">${challenge.map((x,i)=>card(x[0],`<p>${x[1]}</p>${mark("challenge"+i)}`)).join("")}</div>`);
+ if(active==="glossary")out=section("AI glossary and completion certificate","Build fluency with key terminology. Complete every learning pathway activity to unlock a certificate of completion.",`<div class="grid">${glossary.map(x=>card(x[0],`<p>${x[1]}</p>`)).join("")}</div><div class="card"><h3>Certificate of completion</h3><p>Complete all eight learning pathway activities in the Learning paths section. Then enter your name and create a certificate. This is a learning-completion certificate issued by the AI Learning Hub, not an accredited professional qualification.</p><label class="small" for="certName">Name to appear on certificate</label><input class="field" id="certName" placeholder="Enter your name"><button class="btn primary" id="makeCert" style="margin-top:10px">Create certificate</button><div id="certificateOutput"></div></div>`);
+ if(active==="backup")out=section("Save, export and restore your learning","Progress is saved in this browser. Export a backup to move between devices or keep a copy.",`<div class="card"><h3>Save progress</h3><p>Download a JSON backup containing your completed learning activities. Keep it somewhere private and safe.</p><button class="btn primary" onclick="exportProgress()">Download progress JSON</button></div><div class="card"><h3>Restore progress</h3><label class="small" for="importFile">Choose a previously exported AI Learning Hub progress JSON file</label><input class="field" id="importFile" type="file" accept="application/json"><p id="restoreMessage" class="small"></p></div><div class="card"><h3>Current learning progress</h3><p id="backupSummary"></p></div>`);
+ if(active==="toolbox")out=section("AI model and tools directory","Compare providers on your own representative tasks. Capabilities, model names, pricing and availability change frequently; verify current documentation before choosing.",`<div class="tablewrap"><table><tr><th>Model / tool</th><th>Provider</th><th>Learning focus</th><th>Link</th></tr>${modelsAndTools.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td>${link(x[3],"Official site ↗")}</td></tr>`).join("")}</table></div><div class="callout">Evaluate quality, data handling, security, cost, latency, accessibility, support, exit options and vendor terms. Do not assume a model is best for every task.</div>`);
+ if(active==="promptlib")out=section("Reusable prompt library","Copy a prompt, replace bracketed placeholders and validate the output before using it.",`<div class="grid">${promptLibrary.map(x=>promptCard(x[0],x[1])).join("")}</div>`);
+ if(active==="mcpdeep")out=section("Model Context Protocol: from concept to safe implementation","Learn the original dedicated MCP module and apply security controls before connecting tools.",`<div class="grid">${mcpTopics.map((x,i)=>card(x[0],`<p>${x[1]}</p>${mark("mcp"+i)}`)).join("")}</div><div class="card"><h3>Official learning resources</h3><p>${link("https://modelcontextprotocol.io/","MCP documentation")} · ${link("https://github.com/modelcontextprotocol","MCP GitHub organisation")}</p></div>`);
+ $("#app").innerHTML=out;
+ applySearch();updateProgress();
+ if(active==="practice")renderQuiz();
+}
+function applySearch(){const q=query.trim().toLowerCase();document.querySelectorAll("#app [data-search]").forEach(el=>el.style.display=!q||el.dataset.search.includes(q)?"":"none");}
+function updateProgress(){const total=122;const complete=Object.values(done).filter(Boolean).length;const pct=Math.min(100,Math.round(100*complete/total));$("#statProgress").textContent=pct+"%";const bar=$("#progressbar");if(bar)bar.style.width=pct+"%";const txt=$("#progressText");if(txt)txt.textContent=complete+" activities completed across all sections ("+pct+"% of the current curriculum). Progress is stored in this browser.";const summary=$("#backupSummary");if(summary)summary.textContent=complete+" of 122 activities completed ("+pct+"%). Your browser stores this progress automatically; export a JSON backup to move it to another device."}
+function renderQuiz(){let i=0,score=0,answered=false;const box=$("#quiz");function draw(){if(i>=quiz.length){box.innerHTML=`<h3>You scored ${score} / ${quiz.length}</h3><p>${score>=6?"Strong foundation. Continue to the project simulation.":"Good start. Review the relevant learning sections and try again."}</p><button class="btn primary" id="again">Try again</button>`;$("#again").onclick=()=>{i=0;score=0;draw()};return}const q=quiz[i];box.innerHTML=`<span class="tag">Question ${i+1} of ${quiz.length}</span><h3>${q[0]}</h3>${q[2].map((a,j)=>`<button class="quizopt" data-answer="${j}">${a}</button>`).join("")}<p id="feedback" class="small"></p><button class="btn" id="next" disabled>Next</button>`;box.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=+b.dataset.answer===0;if(ok)score++;box.querySelectorAll("[data-answer]").forEach((z,j)=>{z.disabled=true;if(j===0)z.classList.add("correct");else if(z===b)z.classList.add("wrong")});$("#feedback").textContent=(ok?"Correct. ":"Not quite. ")+q[3];$("#next").disabled=false;});$("#next").onclick=()=>{i++;answered=false;draw()};}draw();}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab)});
+$("#search").addEventListener("input",e=>{query=e.target.value;applySearch()});
+$("#app").addEventListener("change",e=>{const c=e.target.closest("[data-check]");if(c){done[c.dataset.check]=c.checked;localStorage.setItem("ailh_done",JSON.stringify(done));updateProgress()}});
+$("#app").addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(b){const s=decodeURIComponent(b.dataset.copy);try{await navigator.clipboard.writeText(s);b.textContent="Copied ✓"}catch{b.textContent="Clipboard unavailable — select prompt text"}setTimeout(()=>b.textContent="Copy prompt",1600)}});
+function exportProgress(){const blob=new Blob([JSON.stringify({app:"AI Learning Hub",savedAt:new Date().toISOString(),done},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ai-learning-hub-progress.json";a.click();URL.revokeObjectURL(a.href)}
+function resetProgress(){if(confirm("Reset all learning progress on this browser?")){done={};localStorage.removeItem("ailh_done");render()}}
+$("#app").addEventListener("change",e=>{if(e.target.id==="importFile"&&e.target.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!["AI Learning Hub","ai-learning-hub"].includes(d.app)||typeof d.done!=="object")throw 0;done=d.done;localStorage.setItem("ailh_done",JSON.stringify(done));render();alert("Progress restored.")}catch{alert("That progress file was not recognised.")}};r.readAsText(e.target.files[0])}});
+
+let challengeQuizNote="";
+$("#app").addEventListener("click",e=>{if(e.target.id==="makeCert"){const name=($("#certName").value||"").trim();const required=path.map((_,i)=>!!done["path"+i]);if(!name){$("#certificateOutput").innerHTML='<p class="small">Please enter the learner name.</p>';return}if(!required.every(Boolean)){$("#certificateOutput").innerHTML='<p class="small">Complete all eight Learning paths activities first. Your progress is shown in the Learning paths section.</p>';return}createCertificate(name);}});
+function createCertificate(name){const c=document.createElement("canvas");c.width=1400;c.height=990;const x=c.getContext("2d");const g=x.createLinearGradient(0,0,1400,990);g.addColorStop(0,"#20194e");g.addColorStop(.55,"#7026a0");g.addColorStop(1,"#b51b70");x.fillStyle=g;x.fillRect(0,0,1400,990);x.fillStyle="#fbf8ef";x.fillRect(42,42,1316,906);x.strokeStyle="#c6a43a";x.lineWidth=7;x.strokeRect(62,62,1276,866);x.lineWidth=2;x.strokeRect(80,80,1240,830);x.textAlign="center";x.fillStyle="#6b21a8";x.font="600 24px Arial";x.fillText("AI LEARNING HUB",700,190);x.fillStyle="#b99527";x.font="bold 86px Georgia";x.fillText("Certificate",700,310);x.fillStyle="#4338ca";x.font="600 34px Arial";x.fillText("OF COMPLETION",700,370);x.fillStyle="#666";x.font="italic 30px Georgia";x.fillText("This is proudly presented to",700,465);x.fillStyle="#1e1b4b";let size=72;x.font=`italic bold ${size}px Georgia`;while(x.measureText(name).width>1080&&size>34){size-=2;x.font=`italic bold ${size}px Georgia`}x.fillText(name,700,565);x.strokeStyle="#c6a43a";x.beginPath();x.moveTo(230,600);x.lineTo(1170,600);x.stroke();x.fillStyle="#444";x.font="26px Georgia";x.fillText("for successfully completing the AI Learning Hub learning pathways",700,675);x.fillText("covering AI foundations, generative AI, engineering and professional practice",700,720);const date=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});x.fillStyle="#1e1b4b";x.font="italic 26px Georgia";x.fillText("Venkateswara Rao Banday · Creator, AI Learning Hub",700,830);x.font="24px Georgia";x.fillText(date,700,875);const url=c.toDataURL("image/png");$("#certificateOutput").innerHTML=`<img alt="AI Learning Hub completion certificate for ${esc(name)}" src="${url}" style="width:100%;margin-top:16px;border-radius:12px"><p><a class="btn" download="AI-Learning-Hub-Certificate.png" href="${url}">Download certificate PNG</a></p>`}
+
 render();
 </script>
-</body>
-</html>
+</body></html>
