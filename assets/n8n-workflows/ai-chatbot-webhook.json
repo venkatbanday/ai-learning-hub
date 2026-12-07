@@ -1,49 +1,95 @@
 {
-  "name": "AI Learning Hub - Webhook AI chatbot",
-  "nodes": [
-    {
-      "parameters": {"httpMethod": "POST", "path": "ai-learning-hub-chat", "responseMode": "responseNode", "options": {}},
-      "id": "7b2a5d4e-1c31-4d87-9c8e-4b7b6a1d0001",
-      "name": "Receive question",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [0, 0],
-      "webhookId": "7b2a5d4e-1c31-4d87-9c8e-4b7b6a1d0001"
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "https://api.anthropic.com/v1/messages",
-        "sendHeaders": true,
-        "headerParameters": {"parameters": [
-          {"name": "anthropic-version", "value": "2023-06-01"},
-          {"name": "content-type", "value": "application/json"},
-          {"name": "x-api-key", "value": "REPLACE_USING_N8N_CREDENTIALS"}
-        ]},
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ { model: 'REPLACE_WITH_CURRENT_MODEL_ID', max_tokens: 500, messages: [{ role: 'user', content: $json.body.question || 'Please provide a question in the request body.' }] } }}",
-        "options": {}
-      },
-      "id": "7b2a5d4e-1c31-4d87-9c8e-4b7b6a1d0002",
-      "name": "Call AI provider",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [260, 0]
-    },
-    {
-      "parameters": {"respondWith": "json", "responseBody": "={{ { answer: $json.content?.[0]?.text || 'No answer returned' } }}", "options": {}},
-      "id": "7b2a5d4e-1c31-4d87-9c8e-4b7b6a1d0003",
-      "name": "Return answer",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [520, 0]
-    }
-  ],
-  "connections": {
-    "Receive question": {"main": [[{"node": "Call AI provider", "type": "main", "index": 0}]]},
-    "Call AI provider": {"main": [[{"node": "Return answer", "type": "main", "index": 0}]]}
+ "name": "AI chatbot webhook (starter)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "ai-chat",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "4ac1f832-0ecd-4285-9472-53f6bad19ddf",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "80d7c9d3-c443-4aca-b81c-9d88682dbbd2"
   },
-  "active": false,
-  "settings": {"executionOrder": "v1"}
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-api-key",
+       "value": "PASTE_YOUR_API_KEY_IN_N8N_CREDENTIALS_NOT_HERE"
+      },
+      {
+       "name": "anthropic-version",
+       "value": "2023-06-01"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={ \"model\": \"REPLACE_WITH_CURRENT_MODEL_ID\", \"max_tokens\": 600, \"system\": \"You are a friendly AI tutor.\", \"messages\": [ { \"role\": \"user\", \"content\": {{ JSON.stringify($json.body.question) }} } ] }",
+    "options": {}
+   },
+   "id": "9b5ba982-43ac-4bad-bb22-26688b056fe0",
+   "name": "Ask AI",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    260,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ { \"answer\": $json.content[0].text } }}",
+    "options": {}
+   },
+   "id": "e72b1e39-dcce-4e3d-8e2a-2d7841ba0227",
+   "name": "Respond",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    520,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Ask AI",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ask AI": {
+   "main": [
+    [
+     {
+      "node": "Respond",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ }
 }

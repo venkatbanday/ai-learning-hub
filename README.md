@@ -50,3 +50,48 @@ The learning content is educational. Third-party logos, products, model names an
 - Added expandable “Learn this topic properly” study notes, practical learning sequences and evidence-of-learning guidance to topic cards.
 - Added a dedicated Grok & Grok Bot curriculum covering Grok chat, prompting, bot skills, connectors, computer use, team bots, proactivity, voice, API integration, evaluation and governance.
 - Added a PMO meeting-assistant practice scenario and official Grok links.
+
+## Full AI handbook (new)
+
+- `course.html` — 20-chapter handbook readable online (concepts, worked examples, code, real cases, links).
+- `AI-Learning-Hub-Handbook.pdf` and `AI-Learning-Hub-Handbook.docx` — the same handbook for offline study.
+- A new **Full handbook** tab in `index.html` links to all three.
+- `assets/ai-learning-hub-banner.png` — copy of the banner used by the hero section.
+
+## Restored features (December 2026 update)
+
+- Revised purple banner (`banner.png`) is now the home-page hero and the social-preview image (Open Graph tags added).
+- Daily streak with badges (3, 7, 14, 30 days) and a rotating tip of the day (stored in the browser).
+- Light / dark mode toggle (remembers your choice; follows the device setting on first visit).
+- Programming roadmap (5 levels, with progress tracking) and ten job-specific prompts (tab: Programming roadmap & job prompts).
+- Certificate wording now matches `certificate-preview.png` and includes a certificate ID.
+- Fixed the LinkedIn link typo in the footer.
+
+## Banner and n8n files (latest update)
+
+- Home-page hero now uses the dark brain-and-globe banner: `assets/ai-learning-hub-banner.jpg` (fast-loading copy) with the original PNG kept alongside it. The purple `banner.png` (1280x640) is the GitHub social-preview and link-share image.
+- Added `assets/n8n-workflows/ai-chatbot-webhook.json` and `assets/n8n-workflows/daily-ai-news-digest.json`.
+- Anthropic does not publish an official RSS feed, so the digest workflow points to a community-maintained feed (Olshansk/rss-feeds). Replace it with any feed you trust, and review the digest before sending it anywhere.
+
+## Detailed lessons update (7 December 2026)
+
+Every learning card now opens a real lesson instead of a generic note. All 229 topic cards were checked in a headless browser: none fall back to the old placeholder text.
+
+**What each lesson contains**
+- 🧠 A plain-English explanation (or an analogy for glossary terms)
+- 🔎 A worked example
+- ✍️ Something to try
+- ✅ Three self-check questions
+- 📚 Go deeper: the matching handbook chapter (online, PDF and Word), videos, and official docs or courses
+- 📝 A personal notes box, saved on the device and included in **Save & restore** backups
+
+**Coverage:** learning paths, AI foundations, generative AI, AI engineering, agents, the 8-stage project lifecycle and its prompts, 10 sectors, 8 career roles, 8 governance topics, the engineering masterclass, n8n workflows, MCP, Grok, programming levels, the 7-day challenge, glossary terms (analogies), the 8 code labs (what each part does), the 20 handbook chapters, resources, videos, prompts and case studies (how to study each).
+
+**New controls:** *Open all lessons* and *Close all* in the toolbar; notes included in the progress export and import.
+
+**Files added or refreshed:** `assets/ai-learning-hub-banner.jpg` (fast hero copy), `assets/n8n-workflows/ai-chatbot-webhook.json`, `assets/n8n-workflows/daily-ai-news-digest.json`, `.nojekyll`.
+
+**Notes**
+- Video links go to channels or YouTube searches, not individual video IDs, apart from one Karpathy talk. This avoids broken links as videos move.
+- The n8n templates use the placeholder `REPLACE_WITH_CURRENT_MODEL_ID`. Add your API key through n8n credentials, never in the workflow. The digest points to a general news feed (hnrss.org); replace it with any feed you trust, and check node versions in your n8n.
+- Check every external link and model name against the provider's current documentation.

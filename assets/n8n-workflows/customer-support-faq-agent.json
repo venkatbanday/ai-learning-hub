@@ -1,0 +1,187 @@
+{
+ "name": "Customer support FAQ agent",
+ "nodes": [
+  {
+   "parameters": {
+    "options": {
+     "allowFileUploads": false
+    }
+   },
+   "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+   "typeVersion": 1.4,
+   "position": [
+    0,
+    0
+   ],
+   "id": "9354f451-df3e-41dd-82b7-b7801e3b7787",
+   "name": "When chat message received"
+  },
+  {
+   "parameters": {
+    "promptType": "define",
+    "text": "={{ $json.chatInput }}",
+    "options": {
+     "systemMessage": "You are a polite customer support assistant for YOUR_BUSINESS.\nAlways search the FAQ sheet tool first and answer only from it. If the FAQ does not contain the answer, say you are not sure and offer to pass the question to a person, then use the Create escalation draft tool with the customer's question.\nNever invent policies, prices or promises. Never ask for card numbers or passwords. Keep answers under 100 words."
+    }
+   },
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 3.1,
+   "position": [
+    260,
+    0
+   ],
+   "id": "6a2b40c0-adf9-48e5-8399-fc2a9722b509",
+   "name": "AI Agent"
+  },
+  {
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "mode": "list",
+     "value": "gpt-4.1-mini"
+    },
+    "builtInTools": {},
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.3,
+   "position": [
+    200,
+    260
+   ],
+   "id": "e8626057-79ac-4f91-92de-f9f23012200b",
+   "name": "AI Chat Model"
+  },
+  {
+   "parameters": {},
+   "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+   "typeVersion": 1.3,
+   "position": [
+    380,
+    260
+   ],
+   "id": "53718824-81ad-42f6-b7f4-4a3759e1067e",
+   "name": "Simple Memory"
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "TYPE_YOUR_GOOGLE_SHEET_ID_HERE"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "FAQ"
+    },
+    "options": {}
+   },
+   "type": "n8n-nodes-base.googleSheetsTool",
+   "typeVersion": 4.7,
+   "position": [
+    560,
+    260
+   ],
+   "id": "e23e57ce-7766-4cff-9ce0-8d05302f0703",
+   "name": "FAQ sheet"
+  },
+  {
+   "parameters": {
+    "resource": "draft",
+    "subject": "={{ $fromAI('Subject','Short subject about the customer question','string') }}",
+    "message": "={{ $fromAI('Message','The customer question and what you already tried','string') }}",
+    "options": {
+     "sendTo": "TYPE_YOUR_EMAIL_ID_HERE"
+    }
+   },
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.2,
+   "position": [
+    740,
+    260
+   ],
+   "id": "9f6a2451-ff21-45bf-8d39-6512eb23883c",
+   "name": "Create escalation draft"
+  },
+  {
+   "parameters": {
+    "content": "## Setup (read first)\n1. Pick or create **your own credential** in each AI, Gmail, Sheets or Telegram node.\n2. Replace every `TYPE_YOUR_...` placeholder.\n3. Click **Execute workflow** with test data, then activate.\n4. Never paste live API keys into a shared workflow.\n\nCreate a Google Sheet tab named `FAQ` with columns `Question` and `Answer`. The agent answers only from it and drafts an email to you when it cannot.",
+    "height": 300,
+    "width": 420,
+    "color": 5
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -80,
+    -420
+   ],
+   "id": "12e57db2-9e0c-4801-ba46-dc808cc46e7a",
+   "name": "Setup notes"
+  }
+ ],
+ "connections": {
+  "When chat message received": {
+   "main": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Chat Model": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Simple Memory": {
+   "ai_memory": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_memory",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "FAQ sheet": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create escalation draft": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "pinData": {},
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "tags": []
+}
