@@ -43,3 +43,10 @@ A free, responsive, multi-sector AI academy combining the expanded professional 
 ## Licence and attribution
 
 The learning content is educational. Third-party logos, products, model names and linked resources belong to their respective owners. Review the terms of each linked provider before use.
+
+## Latest content and navigation update
+
+- Fixed the top quick links so they open the corresponding learning sections rather than only changing the URL fragment. Direct links such as `#learning`, `#sectors`, `#projects`, `#resources` and `#grokbot` now open the matching section.
+- Added expandable “Learn this topic properly” study notes, practical learning sequences and evidence-of-learning guidance to topic cards.
+- Added a dedicated Grok & Grok Bot curriculum covering Grok chat, prompting, bot skills, connectors, computer use, team bots, proactivity, voice, API integration, evaluation and governance.
+- Added a PMO meeting-assistant practice scenario and official Grok links.
