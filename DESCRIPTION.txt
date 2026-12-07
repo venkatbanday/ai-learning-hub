@@ -1,0 +1,22 @@
+REPOSITORY NAME
+ai-learning-hub
+
+SHORT DESCRIPTION (paste into the GitHub "About" box)
+Free AI learning app from beginner to advanced: courses, LLM comparison, prompts, MCP, programming, videos and update sources. Single file, no sign-up. By Venkateswara Rao Banday.
+
+WEBSITE (About box, after enabling Pages)
+https://<your-username>.github.io/ai-learning-hub/
+
+TOPICS (add in the About box)
+artificial-intelligence, ai-learning, llm, prompt-engineering, mcp, model-context-protocol, generative-ai, machine-learning, education, html, javascript, github-pages, free-resources, ai-generalist
+
+LONG DESCRIPTION
+AI Learning Hub is a free, single-page app for anyone who wants to learn artificial intelligence, from a first conversation with a chatbot to building agents with LLMs and MCP. It includes a five-level learning path with a progress tracker, a comparison of major LLMs (Claude, GPT, Gemini, Llama, Mistral, DeepSeek, Qwen, Grok), seven copy-ready prompt templates, an MCP explainer, a programming roadmap, curated video links, official update sources, and AI safety habits. It has search, light and dark mode, a mobile-friendly layout, and works offline as one HTML file with no dependencies. Built with AI and shared freely by Venkateswara Rao Banday so that everyone can feel useful in the age of AI.
+
+COMMIT MESSAGE FOR FIRST UPLOAD
+Add AI Learning Hub app, README, licence and description
+
+SHARE TEXT (LinkedIn / WhatsApp)
+I built a free AI Learning Hub to help anyone learn AI from beginner to advanced: courses, LLMs, prompts, MCP, programming, videos and the latest updates, all in one place. Free to use, no sign-up. If it helps you, a referral, introduction or lead on a role in London would mean a lot. I'm open to work in London, UK, with the right to work in the UK and India.
+Portfolio: https://venkatbanday.github.io/venkateswararao-banday-portfolio/
+LinkedIn: https://www.linkedin.com/in/venkateswararao-banday
