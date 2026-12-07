@@ -1,3 +1,5 @@
+![AI Learning Hub banner](banner.png)
+
 # 🎓 AI Learning Hub
 
 **Learn artificial intelligence from your first step to advanced, free for everyone.**
@@ -19,9 +21,20 @@ A single-page web app that brings together courses, LLM comparisons, ready-made 
 | **Programming** | Python, APIs and JSON, calling an LLM, RAG, agents, Git and GitHub, and vibe-coding with AI. |
 | **Videos** | Karpathy's Intro to LLMs, 3Blue1Brown neural networks, Anthropic, Google Developers, Hugging Face, plus live YouTube searches for MCP and AI agents. |
 | **Updates** | Official news blogs, research papers and newsletters (Anthropic, OpenAI, Google DeepMind, Hugging Face, arXiv, Import AI, The Batch) so the app never goes stale. |
+| **Quiz** | 8-question AI quiz with instant feedback, explanations, score and saved best result. |
+| **Glossary** | 16 plain-English AI terms (LLM, token, RAG, agent, MCP and more), searchable. |
+| **7-Day Challenge** | One small AI task a day for a week, with progress tracking. |
+| **AI Tools** | 12 tools by category (assistants, research, coding, design, meetings, automation, local AI). |
+| **AI for your job** | Ready-made prompts for operations, supply chain, project management, HR, marketing, teaching, job seeking, small business and students. |
 | **Use AI safely** | Four safety habits, and a message that everyone can be useful with AI. |
 
 **Also included**
+- 🎯 Animated hero banner with rotating tagline, quick-start buttons and a Share button
+- 🔥 Daily visit streak, path progress, best quiz score and an achievement badge (Newcomer → Explorer → Builder → AI Pro)
+- 🎓 Premium completion certificate (gold frame, seal, signature block, date and ID) as a PNG once the learning path is 100% done
+- 🌗 Theme toggle (light/dark) and a reset-progress button
+- 📝 Quiz now has 12 questions
+- 💡 Tip of the day that changes daily
 - 🔎 Search box that filters the current tab
 - 🌗 Automatic light and dark mode
 - 📱 Responsive layout, works on phones, tablets and desktops
