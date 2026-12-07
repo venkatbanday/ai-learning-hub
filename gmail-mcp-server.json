@@ -1,0 +1,137 @@
+{
+ "name": "Gmail assistant MCP server",
+ "nodes": [
+  {
+   "parameters": {
+    "descriptionType": "manual",
+    "toolDescription": "Create an email draft. AI-configurable parameters: Subject (string) - the subject of the draft; Message (string) - the body of the draft; Attachment_Field_Name__in_Input_ (string) - input field name containing attachments; BCC (string) - comma-separated BCC recipients; CC (string) - comma-separated CC recipients.",
+    "resource": "draft",
+    "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+    "emailType": "html",
+    "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+    "options": {
+     "bccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('BCC', ``, 'string') }}",
+     "ccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('CC', ``, 'string') }}",
+     "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To_Email', ``, 'string') }}"
+    }
+   },
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.2,
+   "position": [
+    -240,
+    -64
+   ],
+   "id": "b66b764b-cd3d-468b-8d22-0daedb0b248b",
+   "name": "Draft Email"
+  },
+  {
+   "parameters": {
+    "descriptionType": "manual",
+    "toolDescription": "Retrieve multiple email messages based on filters. AI-configurable parameters: Return_All (boolean) - whether to return all matching messages; Search (string) - Gmail query string to filter messages; Received_After (string) - datetime (RFC3339) after which messages are received; Received_Before (string) - datetime before which messages are received; Sender (string) - email address of the sender.",
+    "operation": "getAll",
+    "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+    "filters": {
+     "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search', ``, 'string') }}",
+     "receivedAfter": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Received_After', ``, 'string') }}",
+     "receivedBefore": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Received_Before', ``, 'string') }}"
+    }
+   },
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.2,
+   "position": [
+    -672,
+    -64
+   ],
+   "id": "46713ce3-0c99-4c09-96f5-4e5da7eb95e6",
+   "name": "Get Emails"
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+    "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+    "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.2,
+   "position": [
+    -448,
+    -64
+   ],
+   "id": "1784a2cf-6709-437b-bc3b-5d0d8cebf37b",
+   "name": "Send Email"
+  },
+  {
+   "parameters": {
+    "path": "gmail-assistant"
+   },
+   "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+   "typeVersion": 2,
+   "position": [
+    -544,
+    -240
+   ],
+   "id": "01ac2d7e-062a-40df-ad9c-80cbeb424ef0",
+   "name": "MCP Server Trigger"
+  },
+  {
+   "parameters": {
+    "content": "## Setup (read first)\n1. Open each AI, Gmail, Sheets or Telegram node and pick or create **your own credential**.\n2. Replace every `TYPE_YOUR_...` placeholder (for example `TYPE_YOUR_EMAIL_ID_HERE`).\n3. Click **Execute workflow** with test data before you activate it.\n4. Never paste live API keys into a workflow you share; use n8n credentials.\n\nThis exposes Gmail tools through an MCP Server Trigger so an MCP-capable app can use them. Copy the production MCP URL from the trigger node. Restrict who can call it.\n",
+    "height": 300,
+    "width": 420,
+    "color": 5
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -732,
+    -600
+   ],
+   "id": "1765f298-7f2a-4b5f-8fd6-160f9debf585",
+   "name": "Setup notes"
+  }
+ ],
+ "connections": {
+  "Draft Email": {
+   "ai_tool": [
+    [
+     {
+      "node": "MCP Server Trigger",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Emails": {
+   "ai_tool": [
+    [
+     {
+      "node": "MCP Server Trigger",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Email": {
+   "ai_tool": [
+    [
+     {
+      "node": "MCP Server Trigger",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "active": false,
+ "tags": []
+}

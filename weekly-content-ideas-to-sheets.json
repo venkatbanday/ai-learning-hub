@@ -1,0 +1,176 @@
+{
+ "name": "Weekly content ideas to Google Sheets",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "weeks",
+       "weeksInterval": 1,
+       "triggerAtDay": [
+        1
+       ],
+       "triggerAtHour": 8
+      }
+     ]
+    }
+   },
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "id": "ca3b98dd-7f1b-4224-b913-a22ee2067072",
+   "name": "Every Monday 8am"
+  },
+  {
+   "parameters": {
+    "promptType": "define",
+    "text": "=Give me 5 content ideas for the week of {{ $today.toFormat('yyyy-MM-dd') }} about: TYPE_YOUR_TOPIC_HERE. Return one idea per line, no numbering.",
+    "options": {
+     "systemMessage": "You are a practical content planner. Give specific, useful ideas for a professional audience: a title and a one line angle. No hype and no invented statistics."
+    }
+   },
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 3.1,
+   "position": [
+    260,
+    0
+   ],
+   "id": "0f2b7468-fe18-45f8-8caf-979a8e2b0a5f",
+   "name": "AI Agent"
+  },
+  {
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "mode": "list",
+     "value": "gpt-4.1-mini"
+    },
+    "builtInTools": {},
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.3,
+   "position": [
+    200,
+    240
+   ],
+   "id": "a76eb28b-2eea-4ca7-831d-4735e4ee8cac",
+   "name": "AI Chat Model"
+  },
+  {
+   "parameters": {
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "TYPE_YOUR_GOOGLE_SHEET_ID_HERE"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Ideas"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "Date": "={{ $today.toFormat('yyyy-MM-dd') }}",
+      "Ideas": "={{ $json.output }}"
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "Date",
+       "displayName": "Date",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Ideas",
+       "displayName": "Ideas",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": false
+    },
+    "options": {}
+   },
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    600,
+    0
+   ],
+   "id": "295f585d-37b6-473e-912d-cb3ac4591f41",
+   "name": "Add to Google Sheet"
+  },
+  {
+   "parameters": {
+    "content": "## Setup (read first)\n1. Pick or create **your own credential** in each AI, Gmail, Sheets or Telegram node.\n2. Replace every `TYPE_YOUR_...` placeholder.\n3. Click **Execute workflow** with test data, then activate.\n4. Never paste live API keys into a shared workflow.\n\nCreate a sheet tab named `Ideas` with columns `Date` and `Ideas`, and type your topic in the AI Agent node.",
+    "height": 300,
+    "width": 420,
+    "color": 5
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -80,
+    -420
+   ],
+   "id": "218dd17a-f399-40e8-9b98-0ca2775c5f30",
+   "name": "Setup notes"
+  }
+ ],
+ "connections": {
+  "Every Monday 8am": {
+   "main": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Chat Model": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent": {
+   "main": [
+    [
+     {
+      "node": "Add to Google Sheet",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "pinData": {},
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "tags": []
+}

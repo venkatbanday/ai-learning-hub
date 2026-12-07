@@ -1,0 +1,166 @@
+{
+ "name": "Meeting notes to action items",
+ "nodes": [
+  {
+   "parameters": {
+    "formTitle": "Meeting notes to actions",
+    "formDescription": "Paste notes; receive a clean summary and action list as a Gmail draft.",
+    "formFields": {
+     "values": [
+      {
+       "fieldLabel": "Meeting notes",
+       "fieldType": "textarea",
+       "requiredField": true,
+       "placeholder": "Paste your notes or transcript (no confidential data in tests)"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "type": "n8n-nodes-base.formTrigger",
+   "typeVersion": 2.5,
+   "position": [
+    0,
+    0
+   ],
+   "id": "e5c528de-916b-4e2f-b8ec-29998e4c962f",
+   "name": "On form submission"
+  },
+  {
+   "parameters": {
+    "promptType": "define",
+    "text": "=Meeting notes:\n{{ $json['Meeting notes'] }}",
+    "hasOutputParser": true,
+    "options": {
+     "systemMessage": "Extract from the notes: a 3 sentence summary, decisions, and action items with owner and due date. If an owner or date is not stated, write TBC. Never invent anything. Return only valid JSON with keys summary (string), decisions (array of strings) and actions (array of objects with task, owner, due)."
+    }
+   },
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 3.1,
+   "position": [
+    300,
+    0
+   ],
+   "id": "3215130d-efde-4fbc-be78-15953b4a946e",
+   "name": "AI Agent"
+  },
+  {
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "mode": "list",
+     "value": "gpt-4.1-mini"
+    },
+    "builtInTools": {},
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.3,
+   "position": [
+    240,
+    260
+   ],
+   "id": "6f94f60d-a979-4cb9-9a9b-4c85841d14cf",
+   "name": "AI Chat Model"
+  },
+  {
+   "parameters": {
+    "jsonSchemaExample": "{\n  \"summary\": \"text\",\n  \"decisions\": [\"text\"],\n  \"actions\": [{\"task\": \"text\", \"owner\": \"name or TBC\", \"due\": \"date or TBC\"}]\n}"
+   },
+   "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+   "typeVersion": 1.3,
+   "position": [
+    420,
+    260
+   ],
+   "id": "c121aded-a974-4301-8e3e-28c96ab04e93",
+   "name": "Structured Output Parser"
+  },
+  {
+   "parameters": {
+    "resource": "draft",
+    "subject": "Meeting summary and actions",
+    "message": "=Summary: {{ $json.output.summary }}\n\nDecisions:\n{{ $json.output.decisions.join('\\n') }}\n\nActions:\n{{ $json.output.actions.map(a => '- ' + a.task + ' (' + a.owner + ', ' + a.due + ')').join('\\n') }}",
+    "options": {
+     "sendTo": "TYPE_YOUR_EMAIL_ID_HERE"
+    }
+   },
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.2,
+   "position": [
+    660,
+    0
+   ],
+   "id": "4c554701-1017-4240-af47-5a2f64efda07",
+   "name": "Create Gmail draft"
+  },
+  {
+   "parameters": {
+    "content": "## Setup (read first)\n1. Pick or create **your own credential** in each AI, Gmail, Sheets or Telegram node.\n2. Replace every `TYPE_YOUR_...` placeholder.\n3. Click **Execute workflow** with test data, then activate.\n4. Never paste live API keys into a shared workflow.\n\nCheck owners and dates before you share. Do not paste confidential meeting content into tools your organisation has not approved.",
+    "height": 300,
+    "width": 420,
+    "color": 5
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -80,
+    -420
+   ],
+   "id": "b040f6aa-22ce-4fcc-a493-3b9016c754d1",
+   "name": "Setup notes"
+  }
+ ],
+ "connections": {
+  "On form submission": {
+   "main": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Chat Model": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Structured Output Parser": {
+   "ai_outputParser": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_outputParser",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent": {
+   "main": [
+    [
+     {
+      "node": "Create Gmail draft",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "pinData": {},
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "tags": []
+}

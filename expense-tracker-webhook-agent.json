@@ -1,0 +1,266 @@
+{
+ "name": "Expense tracker webhook agent",
+ "nodes": [
+  {
+   "parameters": {
+    "options": {
+     "systemMessage": "=You are a expense manager, analyse the input and segregate the output into four elements\n\nRemaining balance is a running total, if the expense if credit, add it to the balance, else subtract from the balance\n\n1. Type of expense (Credit/Debit)\n2. Category \n3. Amount\n4. Remaining Balance\n\nAfter every calculation, use google sheet tool to append the row. \n\nif at any point, the balance is zero or negative, send a mail that says I'm bankrupt officially. Use gmail send tool"
+    }
+   },
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    -336,
+    -112
+   ],
+   "id": "7e375605-c123-4196-b6bd-87af229ff3cb",
+   "name": "AI Agent"
+  },
+  {
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "mode": "list",
+     "value": "gpt-4.1-mini"
+    },
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.2,
+   "position": [
+    -448,
+    112
+   ],
+   "id": "b318d411-8b2d-4fd6-a66d-ad2796146f3f",
+   "name": "OpenAI Chat Model"
+  },
+  {
+   "parameters": {
+    "sessionIdType": "customKey",
+    "sessionKey": "=\n{{ $execution.id }}",
+    "contextWindowLength": 1
+   },
+   "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+   "typeVersion": 1.3,
+   "position": [
+    -320,
+    112
+   ],
+   "id": "3b8db657-231c-4450-80da-a55eecc54d50",
+   "name": "Simple Memory"
+  },
+  {
+   "parameters": {
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "TYPE_YOUR_GOOGLE_SHEET_ID_HERE"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Sheet1"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "Type of Expense": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Type_of_Expense', ``, 'string') }}",
+      "Category": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Category', ``, 'string') }}",
+      "Amount": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Amount', ``, 'string') }}",
+      "Remaining Balance": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Remaining_Balance', ``, 'string') }}"
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "Type of Expense",
+       "displayName": "Type of Expense",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Category",
+       "displayName": "Category",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Amount",
+       "displayName": "Amount",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Remaining Balance",
+       "displayName": "Remaining Balance",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": false
+    },
+    "options": {}
+   },
+   "type": "n8n-nodes-base.googleSheetsTool",
+   "typeVersion": 4.7,
+   "position": [
+    -192,
+    112
+   ],
+   "id": "a26308ab-324e-42f7-ac24-2507bf22bdbe",
+   "name": "Append row in sheet in Google Sheets"
+  },
+  {
+   "parameters": {
+    "sendTo": "TYPE_YOUR_EMAIL_ID_HERE",
+    "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+    "emailType": "text",
+    "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.1,
+   "position": [
+    -64,
+    112
+   ],
+   "id": "373cd840-51d0-4c1a-9df4-71196117126b",
+   "name": "Send a message in Gmail"
+  },
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "expense-tracker",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    -672,
+    -112
+   ],
+   "id": "8fde8f76-a0f1-46b6-afad-61db1458356c",
+   "name": "Webhook"
+  },
+  {
+   "parameters": {
+    "respondWith": "allIncomingItems",
+    "options": {}
+   },
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    144,
+    -112
+   ],
+   "id": "1bda1f6d-eb9f-41f1-9aee-9506746aac25",
+   "name": "Respond to Webhook"
+  },
+  {
+   "parameters": {
+    "content": "## Setup (read first)\n1. Open each AI, Gmail, Sheets or Telegram node and pick or create **your own credential**.\n2. Replace every `TYPE_YOUR_...` placeholder (for example `TYPE_YOUR_EMAIL_ID_HERE`).\n3. Click **Execute workflow** with test data before you activate it.\n4. Never paste live API keys into a workflow you share; use n8n credentials.\n\nSend a POST request with your message to the webhook URL, for example from a Shortcut or a form. The agent logs the row in your sheet.\n",
+    "height": 300,
+    "width": 420,
+    "color": 5
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -732,
+    -472
+   ],
+   "id": "c4b97aee-7871-4100-ba60-d87399825f78",
+   "name": "Setup notes"
+  }
+ ],
+ "connections": {
+  "OpenAI Chat Model": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Simple Memory": {
+   "ai_memory": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_memory",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Append row in sheet in Google Sheets": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send a message in Gmail": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "active": false,
+ "tags": []
+}
