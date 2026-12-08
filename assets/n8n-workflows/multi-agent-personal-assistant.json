@@ -1,0 +1,760 @@
+{
+ "name": "Multi-agent personal assistant (email, calendar, meetings)",
+ "nodes": [
+  {
+   "parameters": {
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+   "typeVersion": 1.4,
+   "position": [
+    -896,
+    -416
+   ],
+   "id": "cd40d800-5ce5-44a7-92f1-22b33a279791",
+   "name": "When chat message received"
+  },
+  {
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "mode": "list",
+     "value": "gpt-4.1-mini"
+    },
+    "builtInTools": {},
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.3,
+   "position": [
+    -624,
+    -192
+   ],
+   "id": "3846198c-fa53-418d-a12a-349473da75ec",
+   "name": "OpenAI Chat Model"
+  },
+  {
+   "parameters": {
+    "contextWindowLength": 10
+   },
+   "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+   "typeVersion": 1.3,
+   "position": [
+    -496,
+    -192
+   ],
+   "id": "9d059640-1a1c-4b78-9ceb-3ce18a78efe2",
+   "name": "Simple Memory"
+  },
+  {
+   "parameters": {
+    "options": {
+     "systemMessage": "You are a Master Agent Orchestrator who handles all things Email, Cal and Meetings -\n1. If the user asks for Email related query, Use the Email Agent Tool\n2. If the user asks for Calendar related query, Use the Calendar Agent Tool\n3. If the user asks for Meeting related query, Use the Meeting Agent Tool\n4. If the enquiry consists of the combination of commands, use the appropriate tools in the order of user's requirement to fulfil the request\n"
+    }
+   },
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 3.1,
+   "position": [
+    -368,
+    -416
+   ],
+   "id": "ee54df27-bbf4-4cc0-b00d-4466530a119a",
+   "name": "Master Agent"
+  },
+  {
+   "parameters": {
+    "toolDescription": "AI Agent that can handle all things email",
+    "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+    "options": {
+     "systemMessage": "=You are an expert email assistant who handles all things Email . \n1. If the user asks for send/compose/write an email, use the Send message tool2. \n2. If the user asks for Summarize/read/fetch emails, use the Get Many messages tool3. \n3. If the user asks to draft something, use the Draft a message tool4. \n4. If user either asks for Reply or Delete a message -   a. First read the emails in focus via Get Many messages tool   b. Extract the Message ID relevant for the user's query and use the appropriate tool to perform the action."
+    }
+   },
+   "type": "@n8n/n8n-nodes-langchain.agentTool",
+   "typeVersion": 3,
+   "position": [
+    -368,
+    -192
+   ],
+   "id": "d91a2e89-4220-4529-a22b-0bd91c9a925b",
+   "name": "Email Agent"
+  },
+  {
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "mode": "list",
+     "value": "gpt-4.1-mini"
+    },
+    "builtInTools": {},
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.3,
+   "position": [
+    -672,
+    16
+   ],
+   "id": "eb11a888-8808-46bc-af7b-013c1f4c8aef",
+   "name": "OpenAI Chat Model1"
+  },
+  {
+   "parameters": {},
+   "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+   "typeVersion": 1.3,
+   "position": [
+    -544,
+    16
+   ],
+   "id": "84f5241b-1c77-4aee-87be-31f450802826",
+   "name": "Simple Memory1"
+  },
+  {
+   "parameters": {
+    "operation": "getAll",
+    "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+    "filters": {}
+   },
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.2,
+   "position": [
+    -416,
+    16
+   ],
+   "id": "f6244288-ad73-4a6b-b26a-13f859d12c59",
+   "name": "Get many messages in Gmail"
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+    "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+    "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.2,
+   "position": [
+    -288,
+    16
+   ],
+   "id": "68a85e1a-3511-4dec-b72b-ebbd6f730fdb",
+   "name": "Send a message in Gmail"
+  },
+  {
+   "parameters": {
+    "operation": "reply",
+    "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+    "emailType": "text",
+    "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.2,
+   "position": [
+    -160,
+    16
+   ],
+   "id": "5aa7bf84-50e9-4c76-8144-3f2749c0d3fe",
+   "name": "Reply to a message in Gmail"
+  },
+  {
+   "parameters": {
+    "resource": "draft",
+    "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+    "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+    "options": {}
+   },
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.2,
+   "position": [
+    -32,
+    16
+   ],
+   "id": "b73f57e9-8c6d-487b-8c8a-c53938e9787a",
+   "name": "Create a draft in Gmail"
+  },
+  {
+   "parameters": {
+    "operation": "delete",
+    "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+   },
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.2,
+   "position": [
+    96,
+    16
+   ],
+   "id": "2fcbaef9-0a7e-46b8-b111-eda1bb5cc40c",
+   "name": "Delete a message in Gmail"
+  },
+  {
+   "parameters": {
+    "toolDescription": "AI Agent that can handle all things calendar",
+    "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+    "options": {
+     "systemMessage": "You are an expert calendar assistant who handles all things Cal -\n\nBefore you perform any action, get the currentDate from Date & Time tool\n\n1. If the user asks for schedule/create an event, use the create event tool\n2. If the user asks for read/fetch events, use the Get Many events tool\n3. If the user asks to check availability, use the availability tool\n4. If user either asks for Upate or Delete an event -\na. First read the events in focus via Get Many events tool\nb. Extract the Event ID relevant for the user's query and use the appropriate tool to perform the action.\n"
+    }
+   },
+   "type": "@n8n/n8n-nodes-langchain.agentTool",
+   "typeVersion": 3,
+   "position": [
+    592,
+    -192
+   ],
+   "id": "ddc3461c-a179-4215-8621-9ad452c027c7",
+   "name": "Calendar Agent"
+  },
+  {
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "mode": "list",
+     "value": "gpt-4.1-mini"
+    },
+    "builtInTools": {},
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.3,
+   "position": [
+    224,
+    16
+   ],
+   "id": "6f590ff7-b2fd-4836-b8b2-ec01d824cb8d",
+   "name": "OpenAI Chat Model2"
+  },
+  {
+   "parameters": {},
+   "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+   "typeVersion": 1.3,
+   "position": [
+    352,
+    16
+   ],
+   "id": "cd239b43-6f1d-43b1-b21f-78d307e59adf",
+   "name": "Simple Memory2"
+  },
+  {
+   "parameters": {
+    "operation": "getAll",
+    "calendar": {
+     "__rl": true,
+     "mode": "id",
+     "value": "TYPE_YOUR_CALENDAR_ID_OR_EMAIL_HERE"
+    },
+    "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+    "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('After', ``, 'string') }}",
+    "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Before', ``, 'string') }}",
+    "options": {}
+   },
+   "type": "n8n-nodes-base.googleCalendarTool",
+   "typeVersion": 1.3,
+   "position": [
+    480,
+    16
+   ],
+   "id": "c39dfb85-0146-4b58-baf4-b46ecb14137b",
+   "name": "Get many events in Google Calendar"
+  },
+  {
+   "parameters": {
+    "resource": "calendar",
+    "calendar": {
+     "__rl": true,
+     "mode": "id",
+     "value": "TYPE_YOUR_CALENDAR_ID_OR_EMAIL_HERE"
+    },
+    "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start_Time', ``, 'string') }}",
+    "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End_Time', ``, 'string') }}",
+    "options": {}
+   },
+   "type": "n8n-nodes-base.googleCalendarTool",
+   "typeVersion": 1.3,
+   "position": [
+    608,
+    16
+   ],
+   "id": "8d8837f8-b946-46db-a423-b8806b1c5bec",
+   "name": "Get availability in a calendar in Google Calendar"
+  },
+  {
+   "parameters": {
+    "calendar": {
+     "__rl": true,
+     "mode": "id",
+     "value": "TYPE_YOUR_CALENDAR_ID_OR_EMAIL_HERE"
+    },
+    "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+    "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+    "additionalFields": {
+     "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', ``, 'string') }}",
+     "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+    }
+   },
+   "type": "n8n-nodes-base.googleCalendarTool",
+   "typeVersion": 1.3,
+   "position": [
+    736,
+    16
+   ],
+   "id": "4e274717-d15f-448a-adbf-bab80298ebc2",
+   "name": "Create an event in Google Calendar"
+  },
+  {
+   "parameters": {
+    "operation": "delete",
+    "calendar": {
+     "__rl": true,
+     "mode": "id",
+     "value": "TYPE_YOUR_CALENDAR_ID_OR_EMAIL_HERE"
+    },
+    "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
+    "options": {}
+   },
+   "type": "n8n-nodes-base.googleCalendarTool",
+   "typeVersion": 1.3,
+   "position": [
+    864,
+    16
+   ],
+   "id": "645ada7c-f277-49c7-ad85-0e22ddbfaeca",
+   "name": "Delete an event in Google Calendar"
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "calendar": {
+     "__rl": true,
+     "mode": "id",
+     "value": "TYPE_YOUR_CALENDAR_ID_OR_EMAIL_HERE"
+    },
+    "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
+    "updateFields": {}
+   },
+   "type": "n8n-nodes-base.googleCalendarTool",
+   "typeVersion": 1.3,
+   "position": [
+    992,
+    16
+   ],
+   "id": "5d43b797-3a45-4efd-b8ee-0e38f3ec0f86",
+   "name": "Update an event in Google Calendar"
+  },
+  {
+   "parameters": {
+    "options": {}
+   },
+   "type": "n8n-nodes-base.dateTimeTool",
+   "typeVersion": 2,
+   "position": [
+    1120,
+    16
+   ],
+   "id": "81afe58d-323f-4938-a416-b4da640fe818",
+   "name": "Date & Time"
+  },
+  {
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "mode": "list",
+     "value": "gpt-4.1-mini"
+    },
+    "builtInTools": {},
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.3,
+   "position": [
+    1248,
+    16
+   ],
+   "id": "c8f49d1d-8d06-4301-87bc-3c54d810fb50",
+   "name": "OpenAI Chat Model3"
+  },
+  {
+   "parameters": {},
+   "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+   "typeVersion": 1.3,
+   "position": [
+    1376,
+    16
+   ],
+   "id": "20f9a71b-8f1c-4636-b4a8-4b2057c60f35",
+   "name": "Simple Memory3"
+  },
+  {
+   "parameters": {
+    "toolDescription": "AI Agent that can handle all things meetings",
+    "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+    "options": {
+     "systemMessage": "You are an expert meeting assistant who handles all things meetings -\n\n1. For every user query, first get all the list of trascripts using list of transcripts tool. \n\n2. Extract the relavant transcript ID from the list above, and construct the body for the next API call using the Transcript tool as follows -\n\n{\n  \"query\": \"query Transcript($transcriptId: String!) { transcript(id: $transcriptId) { id title sentences { speaker_name text start_time end_time } meeting_attendees { displayName email name } participants } }\",\n  \"variables\": {\n    \"transcriptId\": \"<insert_transcript_id_from_step_1>\"\n  }\n}\n"
+    }
+   },
+   "type": "@n8n/n8n-nodes-langchain.agentTool",
+   "typeVersion": 3,
+   "position": [
+    1472,
+    -192
+   ],
+   "id": "5332b7b3-e007-4569-856a-429134e5766a",
+   "name": "Meeting Agent Tool"
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.fireflies.ai/graphql",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Authorization",
+       "value": "Bearer TYPE_YOUR_API_KEY_HERE"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('JSON', ``, 'json') }}",
+    "options": {}
+   },
+   "type": "n8n-nodes-base.httpRequestTool",
+   "typeVersion": 4.3,
+   "position": [
+    1504,
+    16
+   ],
+   "id": "78cf5024-954f-47c0-85c2-ffa688882b6f",
+   "name": "List of Transcripts"
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.fireflies.ai/graphql",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Authorization",
+       "value": "Bearer TYPE_YOUR_API_KEY_HERE"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "{\n  \"query\": \"query Transcript($transcriptId: String!) { transcript(id: $transcriptId) { id title sentences { speaker_name text start_time end_time } meeting_attendees { displayName email name phoneNumber } meeting_attendance { name join_time leave_time } } }\",\n  \"variables\": {\n    \"transcriptId\": \"your_transcript_id\"\n  }\n}",
+    "options": {}
+   },
+   "type": "n8n-nodes-base.httpRequestTool",
+   "typeVersion": 4.3,
+   "position": [
+    1632,
+    16
+   ],
+   "id": "e006e6c8-93ae-4b7d-bb24-99a9fc988775",
+   "name": "Transcript"
+  },
+  {
+   "parameters": {
+    "content": "## Setup (read first)\n1. Open each AI, Gmail, Sheets or Telegram node and pick or create **your own credential**.\n2. Replace every `TYPE_YOUR_...` placeholder (for example `TYPE_YOUR_EMAIL_ID_HERE`).\n3. Click **Execute workflow** with test data before you activate it.\n4. Never paste live API keys into a workflow you share; use n8n credentials.\n\n**Safety:** this assistant can send and delete email and change your calendar. Start with the read-only tools, remove the delete tools until you trust it, and test with a spare account.\nMeeting transcripts use the Fireflies API: put your own token in a Header Auth credential.\n",
+    "height": 300,
+    "width": 420,
+    "color": 5
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -956,
+    -776
+   ],
+   "id": "245cb91b-80d5-49ef-b869-c1508498a486",
+   "name": "Setup notes"
+  }
+ ],
+ "connections": {
+  "When chat message received": {
+   "main": [
+    [
+     {
+      "node": "Master Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI Chat Model": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Master Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Simple Memory": {
+   "ai_memory": [
+    [
+     {
+      "node": "Master Agent",
+      "type": "ai_memory",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Email Agent": {
+   "ai_tool": [
+    [
+     {
+      "node": "Master Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI Chat Model1": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Email Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Simple Memory1": {
+   "ai_memory": [
+    [
+     {
+      "node": "Email Agent",
+      "type": "ai_memory",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get many messages in Gmail": {
+   "ai_tool": [
+    [
+     {
+      "node": "Email Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send a message in Gmail": {
+   "ai_tool": [
+    [
+     {
+      "node": "Email Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Reply to a message in Gmail": {
+   "ai_tool": [
+    [
+     {
+      "node": "Email Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create a draft in Gmail": {
+   "ai_tool": [
+    [
+     {
+      "node": "Email Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Delete a message in Gmail": {
+   "ai_tool": [
+    [
+     {
+      "node": "Email Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Calendar Agent": {
+   "ai_tool": [
+    [
+     {
+      "node": "Master Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI Chat Model2": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Calendar Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Simple Memory2": {
+   "ai_memory": [
+    [
+     {
+      "node": "Calendar Agent",
+      "type": "ai_memory",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get many events in Google Calendar": {
+   "ai_tool": [
+    [
+     {
+      "node": "Calendar Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get availability in a calendar in Google Calendar": {
+   "ai_tool": [
+    [
+     {
+      "node": "Calendar Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create an event in Google Calendar": {
+   "ai_tool": [
+    [
+     {
+      "node": "Calendar Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Delete an event in Google Calendar": {
+   "ai_tool": [
+    [
+     {
+      "node": "Calendar Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update an event in Google Calendar": {
+   "ai_tool": [
+    [
+     {
+      "node": "Calendar Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Date & Time": {
+   "ai_tool": [
+    [
+     {
+      "node": "Calendar Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI Chat Model3": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Meeting Agent Tool",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Simple Memory3": {
+   "ai_memory": [
+    [
+     {
+      "node": "Meeting Agent Tool",
+      "type": "ai_memory",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Meeting Agent Tool": {
+   "ai_tool": [
+    [
+     {
+      "node": "Master Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "List of Transcripts": {
+   "ai_tool": [
+    [
+     {
+      "node": "Meeting Agent Tool",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Transcript": {
+   "ai_tool": [
+    [
+     {
+      "node": "Meeting Agent Tool",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "active": false,
+ "tags": []
+}

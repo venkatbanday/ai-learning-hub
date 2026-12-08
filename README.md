@@ -95,3 +95,11 @@ Every learning card now opens a real lesson instead of a generic note. All 229 t
 - Video links go to channels or YouTube searches, not individual video IDs, apart from one Karpathy talk. This avoids broken links as videos move.
 - The n8n templates use the placeholder `REPLACE_WITH_CURRENT_MODEL_ID`. Add your API key through n8n credentials, never in the workflow. The digest points to a general news feed (hnrss.org); replace it with any feed you trust, and check node versions in your n8n.
 - Check every external link and model name against the provider's current documentation.
+
+## n8n workflow library (December 2026)
+
+- The **n8n workflows** tab is now a library of **16 workflows** with Beginner, Intermediate and Advanced filters, a build-progress bar, step-by-step lessons, **Copy workflow JSON** and **Download .json** buttons. The same files are in `assets/n8n-workflows/` (see the README there).
+- Added from your own work (cleaned): daily news summary agent, AI news research agent, cold outreach drafts, expense tracker (chat and webhook versions), lead-form spam filter to Google Sheets, multi-agent personal assistant, Gmail MCP server.
+- Added new for beginners: Telegram AI assistant, customer support FAQ agent, LinkedIn post drafter, meeting notes to actions, weekly content ideas to Sheets, CV and job matcher.
+- **Privacy:** all personal emails, API tokens, credential references, Google Sheet IDs and calendar IDs were removed and replaced with `TYPE_YOUR_...` placeholders.
+- Also new: *Share this app* button and a back-to-top button.
