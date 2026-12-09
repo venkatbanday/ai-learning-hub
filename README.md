@@ -60,9 +60,7 @@ The learning content is educational. Third-party logos, products, model names an
 
 ## Restored features (December 2026 update)
 
-- Revised purple banner (`banner.png`) is now the home-page hero and the social-preview image (Open Graph tags added).
 - Daily streak with badges (3, 7, 14, 30 days) and a rotating tip of the day (stored in the browser).
-- Light / dark mode toggle (remembers your choice; follows the device setting on first visit).
 - Programming roadmap (5 levels, with progress tracking) and ten job-specific prompts (tab: Programming roadmap & job prompts).
 - Certificate wording now matches `certificate-preview.png` and includes a certificate ID.
 - Fixed the LinkedIn link typo in the footer.
@@ -111,3 +109,21 @@ Every learning card now opens a real lesson instead of a generic note. All 229 t
 - `banner.png` (1280x640): GitHub social preview and link-share image, same design.
 
 - The home page now opens with this banner image (`assets/ai-learning-hub-banner.jpg`) followed by the quick-start buttons.
+
+## Final release: complete feature list
+
+**Design:** one polished dark theme (no light/dark toggle), responsive on phone, tablet and desktop, with the new banner at the top.
+
+**Learn (279 cards, every one with a lesson):** 8 learning paths, AI foundations, generative AI, AI engineering, agents and automation, MCP, Grok and Grok Bot, the AI project lab (8 stages and prompts), 10 sector playbooks, 12 company case studies, 8 career pathways, 8 governance topics, the engineering masterclass (RAG, Docker, CI/CD, microservices, bots), programming roadmap, prompt library, job prompts and glossary.
+
+**Every lesson has:** plain-English explanation, worked example, something to try, three self-check questions, links to the handbook chapter (online, PDF, Word), videos and docs, and a personal notes box.
+
+**Practise:** 8 code labs with explanations, 16 importable n8n workflows (Beginner to Advanced, with filters and build progress), a 7-day challenge, a knowledge quiz and AI project scenarios.
+
+**Plan and keep learning:** a 12-week study plan with weekly deliverables, and a Latest AI updates tab (official news, changelogs, research, newsletters, podcasts, safe-use habits).
+
+**Save and resume:** progress, streaks and notes save automatically on the device; export and import a JSON backup to continue another day or on another device.
+
+**Reward and share:** daily streak and badges, tip of the day, completion certificate, Share this app and back-to-top buttons.
+
+**Library:** the 20-chapter handbook online (`course.html`), as PDF and as Word.
