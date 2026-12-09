@@ -1,0 +1,147 @@
+{
+ "name": "Daily AI news digest draft (starter)",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "days",
+       "triggerAtHour": 8
+      }
+     ]
+    }
+   },
+   "id": "23e31462-fd12-49cf-8dd1-6181532ae1b3",
+   "name": "Every morning",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "url": "https://hnrss.org/newest?q=artificial+intelligence"
+   },
+   "id": "31e64f09-759d-418e-9486-8aa48e5b8ce0",
+   "name": "Read RSS",
+   "type": "n8n-nodes-base.rssFeedRead",
+   "typeVersion": 1.1,
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const items = $input.all().slice(0, 10).map(i => '- ' + i.json.title + ' (' + i.json.link + ')').join('\\n');\nreturn [{ json: { prompt: 'Summarise these AI news items in 5 bullet points for a busy professional:\\n' + items } }];"
+   },
+   "id": "bde081e2-f9e8-43f9-b788-d05f4a46c6e8",
+   "name": "Build prompt",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    480,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-api-key",
+       "value": "TYPE_YOUR_API_KEY_HERE"
+      },
+      {
+       "name": "anthropic-version",
+       "value": "2023-06-01"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={ \"model\": \"TYPE_YOUR_CURRENT_MODEL_ID_HERE\", \"max_tokens\": 600, \"system\": \"You write clear, factual summaries.\", \"messages\": [ { \"role\": \"user\", \"content\": {{ JSON.stringify($json.prompt) }} } ] }",
+    "options": {}
+   },
+   "id": "a228db73-f3ac-491b-9ae9-7f5a3438f669",
+   "name": "Summarise with AI",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    720,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "draft",
+    "subject": "Your daily AI digest",
+    "message": "={{ $json.content[0].text }}",
+    "options": {}
+   },
+   "id": "099ba5e8-b742-47d1-aef7-d1c6129095c0",
+   "name": "Create draft",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    960,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Every morning": {
+   "main": [
+    [
+     {
+      "node": "Read RSS",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read RSS": {
+   "main": [
+    [
+     {
+      "node": "Build prompt",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build prompt": {
+   "main": [
+    [
+     {
+      "node": "Summarise with AI",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Summarise with AI": {
+   "main": [
+    [
+     {
+      "node": "Create draft",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ }
+}

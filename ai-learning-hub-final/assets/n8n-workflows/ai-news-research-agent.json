@@ -1,0 +1,152 @@
+{
+ "name": "AI news research agent",
+ "nodes": [
+  {
+   "parameters": {},
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "id": "3ce9426f-48ac-4deb-8df0-cfd751c8ce4a",
+   "name": "When clicking ‘Execute workflow’"
+  },
+  {
+   "parameters": {
+    "promptType": "define",
+    "text": "=Research today's most important AI and technology news from the RSS feeds. Today is {{ $today }}. Then email me a short newsletter.",
+    "options": {
+     "systemMessage": "You are a careful news research assistant.\nTools: RSS Feed (read a feed URL) and Send Email (send the newsletter).\nSteps: 1) read each feed you are allowed to use; 2) pick the 5 most important stories from the last 24 hours; 3) write a short HTML newsletter with a headline, a 2 sentence summary and the source link for every story; 4) send it with Send Email.\nRules: use only information from the feeds; never invent stories or links; say 'no news found' if a feed is empty; do not send more than one email per run."
+    }
+   },
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 3,
+   "position": [
+    240,
+    0
+   ],
+   "id": "634115cd-2d01-4197-8000-8bdd8e7964c5",
+   "name": "AI Agent"
+  },
+  {
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "mode": "list",
+     "value": "gpt-4.1-mini"
+    },
+    "builtInTools": {},
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.3,
+   "position": [
+    96,
+    208
+   ],
+   "id": "f1428554-a98b-405f-8a21-0f981edbf43c",
+   "name": "OpenAI Chat Model"
+  },
+  {
+   "parameters": {
+    "descriptionType": "manual",
+    "toolDescription": "Use this tool to send the email newsletter",
+    "sendTo": "TYPE_YOUR_EMAIL_ID_HERE",
+    "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+    "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', `HTML formatted email`, 'string') }}",
+    "options": {}
+   },
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.2,
+   "position": [
+    320,
+    272
+   ],
+   "id": "854db26f-3be2-43ee-8373-bee1144b6880",
+   "name": "Send Email"
+  },
+  {
+   "parameters": {
+    "url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('URL', `Use one of these\n\nhttp://news.ycombinator.com/rss\nhttp://guykawasaki.com/feed/\nhttp://ben-evans.com/benedictevans?format=rss\n`, 'string') }}",
+    "options": {}
+   },
+   "type": "n8n-nodes-base.rssFeedReadTool",
+   "typeVersion": 1.2,
+   "position": [
+    528,
+    240
+   ],
+   "id": "6432913c-9eb6-4e26-a3ea-862e50e99985",
+   "name": "RSS Feed"
+  },
+  {
+   "parameters": {
+    "content": "## Setup (read first)\n1. Open each AI, Gmail, Sheets or Telegram node and pick or create **your own credential**.\n2. Replace every `TYPE_YOUR_...` placeholder (for example `TYPE_YOUR_EMAIL_ID_HERE`).\n3. Click **Execute workflow** with test data before you activate it.\n4. Never paste live API keys into a workflow you share; use n8n credentials.\n\nThe agent reads RSS feeds and emails you a short digest. Check every claim against the source link before you share it.\n",
+    "height": 300,
+    "width": 420,
+    "color": 5
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    -360
+   ],
+   "id": "c625840d-4dce-4f9a-a35d-35a8f8330a0a",
+   "name": "Setup notes"
+  }
+ ],
+ "connections": {
+  "When clicking ‘Execute workflow’": {
+   "main": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI Chat Model": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Email": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "RSS Feed": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "active": false,
+ "tags": []
+}

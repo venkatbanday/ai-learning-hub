@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071526"><meta property="og:title" content="AI Learning Hub: free AI learning, beginner to advanced"><meta property="og:image" content="banner.png"><meta property="og:image:alt" content="AI Learning Hub: from zero to AI-confident"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071526"><meta property="og:title" content="AI Learning Hub: free AI learning, beginner to advanced"><meta property="og:image" content="banner.png"><meta property="og:image:alt" content="AI Learning Hub: Your Complete AI Academy, beginner to expert"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="A free, multi-sector AI academy: beginner to advanced learning, practical labs, project management simulations, real-world company case studies and career pathways.">
 <title>AI Learning Hub — Learn. Build. Lead.</title>
 <style>
@@ -37,7 +37,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted)}f
 .herobanner .actions{margin-top:14px}
 .daily{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0 0 18px}.daily .card{padding:14px}.daily h3{margin:0 0 6px;font-size:1rem}
 .badges{display:flex;gap:8px;flex-wrap:wrap}.badge{padding:4px 10px;border-radius:999px;font-size:.8rem;border:1px solid var(--line);color:var(--muted)}.badge.on{background:linear-gradient(110deg,#ffd477,#f59e0b);color:#2a1a00;border:0;font-weight:800}
-html[data-theme=light]{filter:invert(1) hue-rotate(180deg)}html[data-theme=light] img,html[data-theme=light] canvas{filter:invert(1) hue-rotate(180deg)}
+html[data-theme=light]{filter:none}
+html[data-theme=light] .wrap>*:not(.herobanner){filter:invert(1) hue-rotate(180deg)}
+html[data-theme=light] body{background:linear-gradient(180deg,#e0eeff,#daeafb 55%,#e0eeff)}html[data-theme=light] img,html[data-theme=light] canvas{filter:invert(1) hue-rotate(180deg)}
 
 .hero{background:#061426!important}.hero .herobg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;z-index:0}
 .hero:before{z-index:1;background:linear-gradient(90deg,#061426e6 0%,#061426b0 38%,#06142622 68%,#06142600 100%)!important}.herotxt{z-index:2!important}.hero h1{text-shadow:0 2px 22px #000a}
@@ -50,12 +52,15 @@ html[data-theme=light] .hero:before,html[data-theme=light] .hero .herotxt{filter
 .hero .herobg{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}@media(max-width:900px){.hero .herobg{-webkit-mask-image:none;mask-image:none}}
 .refs{list-style:none;padding-left:0}.refs li{margin:7px 0}.notes{display:block;margin-top:12px}.notes textarea{width:100%;margin-top:6px;background:#0b1c2e;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px}.detailbody ol{padding-left:20px}
 .wfbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.wfprog{height:8px;background:#0b1c2e;border-radius:8px;overflow:hidden;margin:8px 0}.wfprog i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#38bdf8)}.wfbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.wfkey{font-size:.85rem;opacity:.85}#toTop{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:0;background:#22c55e;color:#04210f;font-size:1.3rem;cursor:pointer;display:none;box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:50}
+.herocap{color:#d0e0f0;margin:14px 2px 0;font-size:1.02rem;max-width:900px}
+@media(max-width:700px){.herobanner img{border-radius:14px}.herocap{font-size:.95rem}}
+html[data-theme=light] .herobanner img{filter:none}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top"><div class="brand">AI <span>LEARNING HUB</span></div><nav class="toplinks" aria-label="Quick navigation"><a href="#learning" data-go="learning">Learning paths</a><a href="#sectors" data-go="sectors">Sectors</a><a href="#projects" data-go="projects">Project lab</a><a href="#resources" data-go="resources">Resources</a><a href="#grokbot" data-go="grokbot">Grok & Grok Bot</a><a href="#handbook" data-go="handbook">Full handbook</a></nav><button class="btn" id="themeBtn" aria-label="Toggle light or dark mode">Light / dark</button></header>
-<section class="hero"><img class="herobg" src="assets/ai-learning-hub-banner.jpg" alt="" width="1536" height="1024"><div class="herotxt"><div class="eyebrow">100% FREE • NO SIGN-UP • BEGINNER TO ADVANCED</div><h1>Learn AI.<br>Build capability.<br><span style="color:#55e4b4">Lead the future.</span></h1><p>From your first chatbot prompt to RAG, agents, MCP, automation and production AI: courses, code, real company examples and a full downloadable handbook. By Venkateswara Rao Banday.</p><div class="actions"><button class="btn primary" onclick="go('learning')">Start learning</button><button class="btn" onclick="go('handbook')">Full handbook (PDF/Word)</button><button class="btn" onclick="go('programming')">Programming roadmap</button><button class="btn" onclick="go('projects')">AI project lab</button><button class="btn" onclick="go('cases')">Real company examples</button><button class="btn" onclick="go('automation')">n8n workflows</button><button class="btn" id="shareBtn">Share this app</button></div></div></section>
+<section class="herobanner"><img src="assets/ai-learning-hub-banner.jpg" alt="AI Learning Hub: Your Complete AI Academy. Learn, Practise, Apply, Grow. From beginner to expert for every professional." width="2048" height="768" fetchpriority="high"><p class="herocap">From your first chatbot prompt to RAG, agents, MCP, automation and production AI: lessons, code labs, n8n workflows, real company examples and a full downloadable handbook. Free, no sign-up. By Venkateswara Rao Banday.</p><div class="actions"><button class="btn primary" onclick="go('learning')">Start learning</button><button class="btn" onclick="go('handbook')">Full handbook (PDF/Word)</button><button class="btn" onclick="go('programming')">Programming roadmap</button><button class="btn" onclick="go('projects')">AI project lab</button><button class="btn" onclick="go('cases')">Real company examples</button><button class="btn" onclick="go('automation')">n8n workflows</button><button class="btn" id="shareBtn">Share this app</button></div></section>
 <section class="daily" id="daily"></section>
 <div class="stats"><div class="stat"><b id="statProgress">0%</b><span>Learning progress</span></div><div class="stat"><b>8</b><span>Career pathways</span></div><div class="stat"><b>12+</b><span>Industry case studies</span></div><div class="stat"><b>100%</b><span>Self-paced learning</span></div></div>
 <div class="toolbar"><div class="searchrow"><input id="search" type="search" placeholder="Search topics, sectors, tools, projects…" aria-label="Search learning hub"><button class="btn" onclick="clearSearch()">Clear</button><button class="btn" onclick="toggleLessons(true)">Open all lessons</button><button class="btn" onclick="toggleLessons(false)">Close all</button></div><nav class="tabs" id="tabs"></nav></div>

@@ -1,0 +1,328 @@
+{
+ "name": "Lead form AI spam filter to Google Sheets",
+ "nodes": [
+  {
+   "parameters": {
+    "formTitle": "Project Inquiry",
+    "formDescription": "A form that captures email and message from a potential client",
+    "formFields": {
+     "values": [
+      {
+       "fieldLabel": "Email",
+       "fieldType": "email",
+       "placeholder": "Enter your email here",
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Message",
+       "placeholder": "Enter your project enquiry here"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "type": "n8n-nodes-base.formTrigger",
+   "typeVersion": 2.5,
+   "position": [
+    -624,
+    -96
+   ],
+   "id": "60f15fc9-a743-4d18-9193-a4786077e73f",
+   "name": "On form submission",
+   "alwaysOutputData": false,
+   "executeOnce": false,
+   "retryOnFail": false
+  },
+  {
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "gpt-4.1-mini",
+     "mode": "list",
+     "cachedResultName": "GPT-4.1-MINI"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "You are a spam filter, you will receive submission from the lead-gen form and you will have to check whether or not the submissions are spam, or legitimate enquiries. The lead-gen form is a project inquiry form for our web development agency\n\nEverything which is not a request or question related to our business should be categorized as spam. If someone says a test message, then it's a spam.\n\nAdditionally, if you detect dummy emails like \"mail@example.org\", this falls under spam bucket\n\nYour task is to respond with a \"yes\" if it is spam, and \"no\" if it is legitimate\n\nDo not explain yourself, do not add any additional text or output, only respond with a single word: \"yes\" (if the submission is spam), \"no\" (if it is legitimate inquiry)\n"
+      },
+      {
+       "content": "=Email: {{ $json.Email }}\nMessage: {{ $json.Message }}\n"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "position": [
+    -240,
+    -96
+   ],
+   "id": "d6c0366f-b891-4961-a0dd-f9f79f4c487c",
+   "name": "AI Spam Checker"
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 3
+     },
+     "conditions": [
+      {
+       "id": "44308da6-6f8c-49e0-a39e-41f9654286c0",
+       "leftValue": "={{ $json.Message }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2.3,
+   "position": [
+    -432,
+    -96
+   ],
+   "id": "19003afb-8f1e-4311-9303-17004e21a5c2",
+   "name": "Empty Message Filter"
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 3
+     },
+     "conditions": [
+      {
+       "id": "1fc9f213-980f-470d-a64b-58985c526772",
+       "leftValue": "={{ $json.output[0].content[0].text }}",
+       "rightValue": "yes",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.3,
+   "position": [
+    64,
+    -96
+   ],
+   "id": "a91034f9-b014-4589-a668-14542d5f52a9",
+   "name": "Is Scam"
+  },
+  {
+   "parameters": {
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "TYPE_YOUR_GOOGLE_SHEET_ID_HERE"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Spam"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "email": "={{ $('On form submission').item.json.Email }}",
+      "message": "={{ $('On form submission').item.json.Message }}"
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "email",
+       "displayName": "email",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "message",
+       "displayName": "message",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "output",
+       "displayName": "output",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true,
+       "removed": false
+      }
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": false
+    },
+    "options": {}
+   },
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    288,
+    -224
+   ],
+   "id": "cafd71b7-1379-4a2e-9b87-cd7b45133154",
+   "name": "Spam Sheet"
+  },
+  {
+   "parameters": {
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "TYPE_YOUR_GOOGLE_SHEET_ID_HERE"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Genuine Enquiries"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "email": "={{ $('On form submission').item.json.Email }}",
+      "message": "={{ $('On form submission').item.json.Message }}"
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "email",
+       "displayName": "email",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "message",
+       "displayName": "message",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": false
+    },
+    "options": {}
+   },
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    288,
+    -48
+   ],
+   "id": "e1453c5e-e0ec-4a60-9d45-f3eb728e7765",
+   "name": "Genuine Enquiries"
+  },
+  {
+   "parameters": {
+    "content": "## Setup (read first)\n1. Open each AI, Gmail, Sheets or Telegram node and pick or create **your own credential**.\n2. Replace every `TYPE_YOUR_...` placeholder (for example `TYPE_YOUR_EMAIL_ID_HERE`).\n3. Click **Execute workflow** with test data before you activate it.\n4. Never paste live API keys into a workflow you share; use n8n credentials.\n\nCreate a Google Sheet with two tabs named `Spam` and `Genuine Enquiries`, each with columns `email` and `message`.\n",
+    "height": 300,
+    "width": 420,
+    "color": 5
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -684,
+    -584
+   ],
+   "id": "b5d33da9-69b9-43e8-9688-b8e8d2d69aa9",
+   "name": "Setup notes"
+  }
+ ],
+ "connections": {
+  "On form submission": {
+   "main": [
+    [
+     {
+      "node": "Empty Message Filter",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Spam Checker": {
+   "main": [
+    [
+     {
+      "node": "Is Scam",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Empty Message Filter": {
+   "main": [
+    [
+     {
+      "node": "AI Spam Checker",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is Scam": {
+   "main": [
+    [
+     {
+      "node": "Spam Sheet",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Genuine Enquiries",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "active": false,
+ "tags": []
+}

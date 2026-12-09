@@ -103,3 +103,11 @@ Every learning card now opens a real lesson instead of a generic note. All 229 t
 - Added new for beginners: Telegram AI assistant, customer support FAQ agent, LinkedIn post drafter, meeting notes to actions, weekly content ideas to Sheets, CV and job matcher.
 - **Privacy:** all personal emails, API tokens, credential references, Google Sheet IDs and calendar IDs were removed and replaced with `TYPE_YOUR_...` placeholders.
 - Also new: *Share this app* button and a back-to-top button.
+
+## Banner files (December 2026)
+
+- `assets/ai-learning-hub-banner.png` and `.jpg` (2048x768): the corrected master banner, now shown at the top of `index.html`. The "22+ Learning Paths" claim became "200+ Lessons", which matches the app (243 topic cards, 8 code labs, 16 workflows).
+- `assets/ai-learning-hub-linkedin-1200x627.png`: LinkedIn post size with a credit strip (free, no sign-up, counts, author, open to work).
+- `banner.png` (1280x640): GitHub social preview and link-share image, same design.
+
+- The home page now opens with this banner image (`assets/ai-learning-hub-banner.jpg`) followed by the quick-start buttons.
